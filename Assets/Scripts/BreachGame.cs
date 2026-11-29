@@ -258,7 +258,7 @@ public partial class BreachGame : MonoBehaviour
             if(a.sala!=player.sala || (!a.alive && a!=player)) continue;
             bool suplantado=a==player && spoofTime>0 && identidadSuplantada>=0;
             int apariencia=suplantado?identidadSuplantada:i;
-            DibujarPersonaje(new Rect(a.pos.x-32,a.pos.y-34,64,64),apariencia,a);
+            if (!TienePersonajeAnimado(i)) DibujarPersonaje(new Rect(a.pos.x-32,a.pos.y-34,64,64),apariencia,a);
             Text(new Rect(a.pos.x-35,a.pos.y-48,105,20),suplantado?actors[identidadSuplantada].name:a.name,small);
         }
         if(nodes[3].down && !playerBlackhat) DrawRect(new Rect(0,0,1000,620),new Color(.005f,.015f,.03f,.36f));

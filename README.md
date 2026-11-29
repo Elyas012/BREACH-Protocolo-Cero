@@ -115,3 +115,9 @@ Los analistas ganan al completar **12 tareas** o expulsar al Black Hat. El Black
 ### Verificar las reglas
 
 Con el SDK de .NET 10 instalado, ejecuta `dotnet run --project Tests/Reglas/Reglas.csproj`. Las pruebas comprueban la selección de auditorías, la acumulación de Kernel Panic, las condiciones de victoria y el recuento de votos; no sustituyen una partida de prueba dentro de Unity.
+
+### Animaciones y Animator
+
+Al importar el proyecto, Unity prepara clips y controladores editables para los seis personajes en `Assets/Animaciones/Breach` y sus prefabs en `Assets/Resources/PersonajesAnimados`. Cada controlador contiene reposo, caminar en cuatro direcciones, interacción y fantasma. Los personajes de la partida usan esos Animator cuando están disponibles.
+
+Si los sprites aún se estaban importando, ejecuta **BREACH > Preparar animaciones de personajes** en el menú de Unity. La preparación no sobrescribe los clips, controladores o prefabs existentes. Los assets generados deben agregarse a Git si se desea compartirlos.
