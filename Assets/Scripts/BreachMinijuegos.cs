@@ -1,9 +1,10 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public partial class BreachGame
 {
     void CompletarAuditoria(Node nodo)
     {
+        ReproducirSonido(7);
         nodo.tasks++;
         tasksDone++;
         phase = Phase.Playing;
@@ -19,6 +20,7 @@ public partial class BreachGame
         Text(new Rect(338, 208, 600, 30), titulo, label);
         Marco(new Rect(320, 260, 640, 215), tipo == TaskKind.Sql ? colorRojo : colorCian, 1);
 
+        DibujarIconoMinijuego(tipo);
         switch (tipo)
         {
             case TaskKind.Sql:

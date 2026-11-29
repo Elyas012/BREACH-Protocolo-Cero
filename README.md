@@ -87,7 +87,7 @@ Estas medidas son **objetivos de arquitectura**, no características de segurida
 
 ## Estado del prototipo
 
-Actualmente se puede probar una partida **local contra cinco bots**, con pantallas de acceso de demostración, sala de espera, asignación de rol, partida, auditorías, reunión y resultado inspiradas en el documento de referencia. Incluye un mapa generado por código, cuatro nodos, selección de rol, preguntas de seguridad, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. Los gráficos y el comportamiento de los bots son provisionales.
+Actualmente se puede probar una partida **local contra cinco bots**, con pantallas de acceso de demostración, sala de espera, asignación de rol, partida, auditorías, reunión y resultado inspiradas en el documento de referencia. Incluye un mapa generado por código, cuatro nodos, selección de rol, preguntas de seguridad, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. La partida utiliza el mapa, los personajes animados, paneles, iconos y sonidos del paquete de assets. El comportamiento de los bots y algunas interacciones son provisionales; las colisiones del mapa no están implementadas.
 
 **Todavía no incluye:** multijugador en red, chat, backend, registro, autenticación real ni todos los efectos y minijuegos planteados en el diseño.
 

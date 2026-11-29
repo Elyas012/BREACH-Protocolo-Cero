@@ -8,7 +8,7 @@ public partial class BreachGame : MonoBehaviour
 {
     enum Phase { Menu, Sala, Rol, Playing, Task, Meeting, End }
     enum TaskKind { Sql, Firewall, Tls, Logs, Hash, Auth }
-    class Actor { public string name; public Vector2 pos, target; public Color color; public bool blackhat, alive = true; public int node; public float moveTimer, killTimer; }
+    class Actor { public string name; public Vector2 pos, target; public Color color; public bool blackhat, alive = true; public int node; public float moveTimer, killTimer, caminandoHasta; public int direccion; }
     class Node { public string name; public Vector2 pos; public bool down; public int tasks; public float repair; public Color color; }
     Phase phase = Phase.Menu;
     readonly List<Actor> actors = new List<Actor>();
@@ -29,7 +29,7 @@ public partial class BreachGame : MonoBehaviour
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot() { if (FindAnyObjectByType<BreachGame>() == null) new GameObject("BREACH Game").AddComponent<BreachGame>(); }
-    void Awake() { Application.targetFrameRate = 60; pixel = new Texture2D(1,1); pixel.SetPixel(0,0,Color.white); pixel.Apply(); }
+    void Awake() { CargarRecursos(); Application.targetFrameRate = 60; pixel = new Texture2D(1,1); pixel.SetPixel(0,0,Color.white); pixel.Apply(); }
     void OnDestroy() { if (pixel != null) Destroy(pixel); if (texturaCirculo != null) Destroy(texturaCirculo); }
     void SetupStyles() {
         if (stylesReady) return;
@@ -40,11 +40,12 @@ public partial class BreachGame : MonoBehaviour
         stylesReady = true;
     }
     void StartGame(bool blackhat) {
+        ReproducirSonido(2);
         playerBlackhat = blackhat; actors.Clear(); nodes.Clear(); tasksDone = 0; panic = 0; killCooldown = 0; sabotageCooldown = 0; spoofTime = 0; lastKiller = -1;
-        nodes.Add(new Node { name="BASE DE DATOS", pos=new Vector2(160,145), color=cyan });
-        nodes.Add(new Node { name="FIREWALL", pos=new Vector2(835,145), color=amber });
-        nodes.Add(new Node { name="AUTENTICACIÓN", pos=new Vector2(160,480), color=new Color(.7f,.55f,1f) });
-        nodes.Add(new Node { name="ENERGÍA Y RED", pos=new Vector2(835,480), color=new Color(.4f,.9f,.57f) });
+        nodes.Add(new Node { name="BASE DE DATOS", pos=new Vector2(512,180), color=cyan });
+        nodes.Add(new Node { name="FIREWALL", pos=new Vector2(821,445), color=amber });
+        nodes.Add(new Node { name="AUTENTICACIÓN", pos=new Vector2(202,180), color=new Color(.7f,.55f,1f) });
+        nodes.Add(new Node { name="ENERGÍA Y RED", pos=new Vector2(821,180), color=new Color(.4f,.9f,.57f) });
         for(int i=0;i<6;i++) actors.Add(new Actor { name=names[i], color=colors[i], pos=new Vector2(440+i*24,310), node=i%4, killTimer=18+i*2 });
         player=actors[0]; player.blackhat=blackhat;
         if (!blackhat) actors[rng.Next(1,actors.Count)].blackhat=true;
@@ -60,7 +61,7 @@ public partial class BreachGame : MonoBehaviour
         if (phase!=Phase.Playing) return;
         killCooldown=Mathf.Max(0,killCooldown-dt); sabotageCooldown=Mathf.Max(0,sabotageCooldown-dt); spoofTime=Mathf.Max(0,spoofTime-dt);
         Vector2 input=new Vector2((Held(Key.D)||Held(Key.RightArrow)?1:0)-(Held(Key.A)||Held(Key.LeftArrow)?1:0),(Held(Key.S)||Held(Key.DownArrow)?1:0)-(Held(Key.W)||Held(Key.UpArrow)?1:0));
-        player.pos=Clamp(player.pos+input.normalized*145*dt);
+        ActualizarDireccion(player, input); player.pos=Clamp(player.pos+input.normalized*145*dt);
         if (Press(Key.E)) Interact();
         if (Press(Key.R) && player.alive) Report();
         if (playerBlackhat && player.alive) {
@@ -98,7 +99,7 @@ public partial class BreachGame : MonoBehaviour
                     else if(!nodes[target].down && nodes[target].tasks<3 && rng.NextDouble()<.30) { nodes[target].tasks++; tasksDone++; }
                 }
             }
-            a.pos=Vector2.MoveTowards(a.pos,a.target,80*dt);
+            ActualizarDireccion(a, a.target-a.pos); a.pos=Vector2.MoveTowards(a.pos,a.target,80*dt);
             if(a.blackhat && a.killTimer<=0) {
                 Actor victim=null; float dist=38;
                 foreach(var other in actors) if(other!=a && other.alive && !other.blackhat && Vector2.Distance(a.pos,other.pos)<dist) { victim=other; dist=Vector2.Distance(a.pos,other.pos); }
@@ -107,7 +108,7 @@ public partial class BreachGame : MonoBehaviour
         }
     }
     void Eliminate(Actor victim, Actor attacker) {
-        victim.alive=false; nodes[victim.node].down=true; lastKiller=actors.IndexOf(attacker);
+        ReproducirSonido(4); ActivarEfecto(0,victim.node); victim.alive=false; nodes[victim.node].down=true; lastKiller=actors.IndexOf(attacker);
         Notify(victim.name+" fue desconectado. "+nodes[victim.node].name+" está OFFLINE.",6);
     }
     void KillNearest() {
@@ -121,14 +122,14 @@ public partial class BreachGame : MonoBehaviour
         if(sabotageCooldown>0) { Notify("Sabotaje disponible en "+Mathf.CeilToInt(sabotageCooldown)+" s."); return; }
         int nearest=0; float dist=float.MaxValue; for(int i=0;i<nodes.Count;i++) { float d=Vector2.Distance(player.pos,nodes[i].pos); if(d<dist&&!nodes[i].down) {nearest=i;dist=d;} }
         if(dist==float.MaxValue) { Notify("Todos los nodos ya están caídos."); return; }
-        nodes[nearest].down=true; sabotageCooldown=35; Notify("Malware inyectado: "+nodes[nearest].name+" OFFLINE.");
+        ReproducirSonido(6); ActivarEfecto(0,nearest); nodes[nearest].down=true; sabotageCooldown=35; Notify("Malware inyectado: "+nodes[nearest].name+" OFFLINE.");
     }
     void Report() {
         foreach(var a in actors) if(!a.alive && Vector2.Distance(player.pos,a.pos)<75) { BeginMeeting("INCIDENTE REPORTADO"); return; }
-        if(Vector2.Distance(player.pos,new Vector2(500,310))<75) { BeginMeeting("COMITÉ DE CRISIS"); return; }
+        if(Vector2.Distance(player.pos,new Vector2(512,445))<75) { BeginMeeting("COMITÉ DE CRISIS"); return; }
         Notify("Acércate a un cuerpo o a la mesa central para reportar.");
     }
-    void BeginMeeting(string heading) { phase=Phase.Meeting; meetingTime=25; meetingVote=-1; message=heading; }
+    void BeginMeeting(string heading) { ReproducirSonido(9); phase=Phase.Meeting; meetingTime=25; meetingVote=-1; message=heading; }
     void ResolveMeeting() {
         if(phase!=Phase.Meeting) return;
         int[] votes=new int[actors.Count];
@@ -151,7 +152,7 @@ public partial class BreachGame : MonoBehaviour
         else if(bad>=good) Finish(true,"Los Black Hats alcanzaron la paridad.");
         else if(tasksDone>=12) Finish(false,"Auditoría de seguridad completada.");
     }
-    void Finish(bool blackhatWin,string reason) { if(phase==Phase.End)return; won=blackhatWin==playerBlackhat; result=(blackhatWin?"VICTORIA BLACK HAT":"VICTORIA SOC")+"\n"+reason; phase=Phase.End; }
+    void Finish(bool blackhatWin,string reason) { if(phase==Phase.End)return; if (panic>=40) ReproducirSonido(3); won=blackhatWin==playerBlackhat; result=(blackhatWin?"VICTORIA BLACK HAT":"VICTORIA SOC")+"\n"+reason; phase=Phase.End; }
     void DrawRect(Rect r, Color c) { Color old=GUI.color; GUI.color=c; GUI.DrawTexture(r,pixel); GUI.color=old; }
     void Text(Rect r,string s,GUIStyle style=null) { GUI.Label(r,s,style??label); }
     bool Btn(Rect r,string s) { return GUI.Button(r,s,button); }
@@ -187,40 +188,33 @@ public partial class BreachGame : MonoBehaviour
         if(messageTime>0) { DrawRect(new Rect(220,636,600,50),new Color(.02f,.04f,.06f,.94f)); Text(new Rect(235,642,570,40),message,center); }
     }
     void DrawMap() {
-        DrawRect(new Rect(0,0,1000,620),new Color(.025f,.055f,.10f));
-        for(int x=0;x<1000;x+=40) for(int y=0;y<620;y+=40)
-            if(((x+y)/40)%2==0) DrawRect(new Rect(x,y,40,40),new Color(.04f,.08f,.13f));
-        DrawRect(new Rect(0,285,1000,50),new Color(.12f,.19f,.24f));
-        for(int x=0;x<1000;x+=65) DrawRect(new Rect(x,309,35,4),new Color(.2f,.36f,.40f));
-        foreach(var n in nodes) {
-            Color borde=n.down?colorRojo:n.color;
-            Rect sala=new Rect(n.pos.x-120,n.pos.y-90,240,180);
-            Marco(sala,borde,2);
-            DrawRect(new Rect(sala.x+4,sala.y+27,232,2),borde);
-            Text(new Rect(sala.x+10,sala.y+5,220,24),n.name,center);
-            for(int rack=0;rack<3;rack++) {
-                float rx=sala.x+35+rack*61;
-                DrawRect(new Rect(rx,sala.y+49,37,90),new Color(.09f,.18f,.22f));
-                for(int luz=0;luz<6;luz++) DrawRect(new Rect(rx+6,sala.y+57+luz*12,4,4),n.down?colorRojo:colorVerde);
+        if (recursos != null && recursos.mapa != null)
+            GUI.DrawTexture(new Rect(0,0,1000,620), panic > 0 && recursos.mapaKernel != null ? recursos.mapaKernel : recursos.mapa, ScaleMode.StretchToFill);
+        else DrawRect(new Rect(0,0,1000,620),new Color(.025f,.055f,.10f));
+        for(int i=0;i<nodes.Count;i++) {
+            Node n=nodes[i];
+            DibujarEfecto(i);
+            if (recursos != null && recursos.iconosNodos != null && i<recursos.iconosNodos.Length && recursos.iconosNodos[i] != null)
+                GUI.DrawTexture(new Rect(n.pos.x-14,n.pos.y-47,28,28), recursos.iconosNodos[i], ScaleMode.ScaleToFit);
+            if(n.down) {
+                DrawRect(new Rect(n.pos.x-58,n.pos.y-18,116,32),new Color(.38f,.03f,.08f,.9f));
+                Text(new Rect(n.pos.x-54,n.pos.y-14,108,25),"OFFLINE",center);
             }
-            Text(new Rect(n.pos.x-70,n.pos.y+52,160,26),n.down?"OFFLINE · [E] REPARAR":"[E] INTERACTUAR",small);
+            if(Vector2.Distance(player.pos,n.pos)<85)
+                Text(new Rect(n.pos.x-65,n.pos.y+22,155,28),n.down?"[E] REPARAR":"[E] INTERACTUAR",small);
         }
-        Marco(new Rect(380,205,240,72),colorCian,1);
-        Text(new Rect(395,218,210,40),"CENTRO DE OPERACIONES",center);
-        Marco(new Rect(430,280,140,65),colorCian,1);
-        Text(new Rect(442,368,120,35),"REUNIÓN [R]",center);
-        foreach(var a in actors) {
-            Color c=a.color; if(!a.alive)c.a=.4f; if(a==player && spoofTime>0)c=colors[1];
-            Avatar(a.pos.x-18,a.pos.y-22,36,c,a.blackhat && (playerBlackhat || !a.alive));
-            Text(new Rect(a.pos.x-34,a.pos.y-40,105,20),a.name+(a.alive?"":" †"),small);
+        if(Vector2.Distance(player.pos,new Vector2(512,445))<75)
+            Text(new Rect(447,468,145,28),"[R] REUNION",center);
+        for(int i=0;i<actors.Count;i++) {
+            Actor a=actors[i]; int apariencia=(a==player && spoofTime>0)?1:i;
+            DibujarPersonaje(new Rect(a.pos.x-25,a.pos.y-28,50,50),apariencia,a);
+            Text(new Rect(a.pos.x-35,a.pos.y-40,105,20),a.name+(a.alive?"":" +"),small);
         }
-        if(nodes[3].down && !playerBlackhat) {
+        if(nodes[3].down && !playerBlackhat)
             DrawRect(new Rect(0,0,1000,620),new Color(.005f,.015f,.03f,.36f));
-            Text(new Rect(360,10,350,35),"ENERGÍA CRÍTICA · VISIBILIDAD REDUCIDA",small);
-        }
         if(panic>0) {
             Marco(new Rect(280,6,440,55),colorRojo,2);
-            Text(new Rect(290,12,420,42),"¡KERNEL PANIC!   00:"+Mathf.CeilToInt(40-panic).ToString("00"),center);
+            Text(new Rect(290,12,420,42),"KERNEL PANIC   00:"+Mathf.CeilToInt(40-panic).ToString("00"),center);
         }
     }
     void DrawTask() {
@@ -232,7 +226,7 @@ public partial class BreachGame : MonoBehaviour
             Rect hold=new Rect(350,320,580,65); bool held=GUI.RepeatButton(hold,"MANTENER PARA REINICIAR  ·  "+Mathf.FloorToInt(n.repair)+" / 12 s",button);
             if(held) n.repair+=Time.deltaTime; else n.repair=Mathf.Max(0,n.repair-Time.deltaTime*.3f);
             DrawRect(new Rect(350,400,580*Mathf.Clamp01(n.repair/12),12),cyan);
-            if(n.repair>=12) { n.down=false; phase=Phase.Playing; Notify(n.name+" restaurado."); }
+            if(n.repair>=12) { ReproducirSonido(5); ActivarEfecto(2,selectedNode); n.down=false; phase=Phase.Playing; Notify(n.name+" restaurado."); }
         } else {
             DibujarMinijuego(n);
         }

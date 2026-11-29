@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 // Pantallas de presentación para el prototipo local. No manejan credenciales reales.
 public partial class BreachGame
@@ -14,6 +14,7 @@ public partial class BreachGame
 
     void Marco(Rect zona, Color color, float grosor = 2)
     {
+        if (DibujarPanelRecurso(zona, color)) return;
         DrawRect(zona, colorPanel);
         DrawRect(new Rect(zona.x, zona.y, zona.width, grosor), color);
         DrawRect(new Rect(zona.x, zona.yMax - grosor, zona.width, grosor), color);
@@ -48,23 +49,15 @@ public partial class BreachGame
 
     void Avatar(float x, float y, float tamano, Color color, bool infiltrado = false)
     {
-        Circulo(new Rect(x + tamano*.16f, y + tamano*.05f, tamano*.68f, tamano*.68f), Color.black);
-        Circulo(new Rect(x + tamano*.2f, y + tamano*.09f, tamano*.6f, tamano*.6f), color);
-        DrawRect(new Rect(x + tamano*.26f, y + tamano*.58f, tamano*.48f, tamano*.30f), Color.black);
-        DrawRect(new Rect(x + tamano*.30f, y + tamano*.61f, tamano*.40f, tamano*.23f), color);
-        Circulo(new Rect(x + tamano*.24f, y + tamano*.31f, tamano*.52f, tamano*.28f), Color.black);
-        Circulo(new Rect(x + tamano*.29f, y + tamano*.34f, tamano*.42f, tamano*.22f), infiltrado ? colorRojo : colorCian);
-        Circulo(new Rect(x + tamano*.37f, y + tamano*.40f, tamano*.07f, tamano*.07f), Color.white);
-        Circulo(new Rect(x + tamano*.56f, y + tamano*.40f, tamano*.07f, tamano*.07f), Color.white);
-        DrawRect(new Rect(x + tamano*.29f, y + tamano*.83f, tamano*.15f, tamano*.10f), Color.black);
-        DrawRect(new Rect(x + tamano*.56f, y + tamano*.83f, tamano*.15f, tamano*.10f), Color.black);
+        int indice = infiltrado ? 5 : IndiceColor(color);
+        DibujarPersonaje(new Rect(x, y, tamano, tamano), indice, null);
     }
 
     bool BotonColor(Rect zona, string texto, Color color)
     {
-        DrawRect(zona, color);
+        if (!DibujarBotonRecurso(zona, color)) DrawRect(zona, color);
         GUIStyle estilo = new GUIStyle(center) { fontSize = 14, normal = { textColor = colorFondo } };
-        if (GUI.Button(zona, texto, estilo)) return true;
+        if (GUI.Button(zona, texto, estilo)) { ReproducirSonido(0); return true; }
         return false;
     }
 
@@ -99,11 +92,11 @@ public partial class BreachGame
         {
             string nombre = i == 0 ? nombreOperador.ToUpperInvariant() : names[i];
             DrawRect(new Rect(82, 210 + i*55, 290, 45), new Color(.065f,.13f,.18f));
-            Avatar(87, 211 + i*55, 40, colors[i], i == 5);
+            DibujarPersonaje(new Rect(87, 211 + i*55, 40, 40), i, null);
             Text(new Rect(135, 222 + i*55, 140, 25), nombre, small);
             Text(new Rect(300, 222 + i*55, 65, 25), "LISTO", small);
             int columna = i % 3, fila = i / 3;
-            Avatar(448 + columna*155, 220 + fila*170, 105, colors[i], i == 5);
+            DibujarPersonaje(new Rect(448 + columna*155, 220 + fila*170, 105, 105), i, null);
             Text(new Rect(445 + columna*155, 325 + fila*170, 125, 26), nombre, center);
         }
         Text(new Rect(975, 230, 220, 130), "MODO DE PRUEBA\nLOCAL CON BOTS\n\nJUGADORES\n6 / 8\n\nBLACK HATS\n1", small);

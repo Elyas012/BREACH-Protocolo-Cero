@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 149b9e5be8244bb388ab5db81ef37a3d, type: 3}
+  m_Name: BreachRecursos
+  m_EditorClassIdentifier: 
+  mapa: {fileID: 2800000, guid: e867403c0ef68704b89d1668f0fd04a5, type: 3}
+  mapaKernel: {fileID: 2800000, guid: 31cdd3f813848464c979424007525036, type: 3}
+  panelCian: {fileID: 2800000, guid: 5cef7d8b7dd5b604f9945bea066ce91e, type: 3}
+  panelVerde: {fileID: 2800000, guid: 5b1dc0f4901392642a5f10046dd74a0b, type: 3}
+  panelRojo: {fileID: 2800000, guid: b62830c0b4c84c843a18dfcb09c1dd3c, type: 3}
+  botonCian: {fileID: 2800000, guid: ffe252c664c5c8e469cba9f04fddc263, type: 3}
+  botonVerde: {fileID: 2800000, guid: 94ebba5be69da674b919278bc22c0b75, type: 3}
+  botonRojo: {fileID: 2800000, guid: 8e9b6c7b587b0c8438c2ce3e267c4679, type: 3}
+  personajes:
+  - {fileID: 2800000, guid: 746e08c01f8b2054681f6f8a38db8bdd, type: 3}
+  - {fileID: 2800000, guid: 200949d0cfbe3a947a3ad3bd03017122, type: 3}
+  - {fileID: 2800000, guid: aeff6cc8d7d09f44ba2d34972aaf897f, type: 3}
+  - {fileID: 2800000, guid: 537b01e3f38115343ab422f598899619, type: 3}
+  - {fileID: 2800000, guid: 161338fa64ed1304bb14483bab04565f, type: 3}
+  - {fileID: 2800000, guid: 7c666fed664360644982011c72980c67, type: 3}
+  caminar:
+  - {fileID: 2800000, guid: 62824b3b0de7ae249910e7b074764fe1, type: 3}
+  - {fileID: 2800000, guid: abbbed50c19ec3841bb678bd74b95a79, type: 3}
+  - {fileID: 2800000, guid: b264009cbb609fd4f98440f5ba33181f, type: 3}
+  - {fileID: 2800000, guid: e64699f6567b8fa479e87ee4af46875d, type: 3}
+  - {fileID: 2800000, guid: 69e9e07745aae3c488b876a045e1abf7, type: 3}
+  - {fileID: 2800000, guid: 1c5ef3f20dff15c41b63a1005b2159cc, type: 3}
+  eliminados:
+  - {fileID: 2800000, guid: 3afab01f96a3ad347b999239d8e3a9a6, type: 3}
+  - {fileID: 2800000, guid: 9da916609ae8c2243b95d75df7740de2, type: 3}
+  - {fileID: 2800000, guid: db1616b54150bf04194b8e2486045317, type: 3}
+  - {fileID: 2800000, guid: abad6e59917b88642983f621763ae9b2, type: 3}
+  - {fileID: 2800000, guid: 587c2241c6b44b1418f03fddab6dfb7c, type: 3}
+  - {fileID: 2800000, guid: 1a0675dc3e90ed848ad29639756caebf, type: 3}
+  fantasmas:
+  - {fileID: 2800000, guid: a85d8a3e12880f44ca5f36a14ac51b56, type: 3}
+  - {fileID: 2800000, guid: 3b543e76024bc944b946264f107dae26, type: 3}
+  - {fileID: 2800000, guid: 8ff0cc6f17de3564599e317121bb72d0, type: 3}
+  - {fileID: 2800000, guid: 77ea749913859cc43a0eb40645ea4c39, type: 3}
+  - {fileID: 2800000, guid: af0beeb26497c1d4abb6b0c810d1a0c1, type: 3}
+  - {fileID: 2800000, guid: 02970e7b8c6c7dd469b9a4d3173f07b1, type: 3}
+  iconosNodos:
+  - {fileID: 2800000, guid: d0266fc62ef8ded40a95b0d3a6051190, type: 3}
+  - {fileID: 2800000, guid: 0791aa11e55e5224c9d9a8f0afb9fe71, type: 3}
+  - {fileID: 2800000, guid: cd02b9b7dad7b5e4f92c8faf497e5711, type: 3}
+  - {fileID: 2800000, guid: b76425cc20796004d9d32b872aa0b464, type: 3}
+  minijuegos:
+  - {fileID: 2800000, guid: b6cae05ff901a244f9ca908a185c1125, type: 3}
+  - {fileID: 2800000, guid: cb04f0f06bdf1e544b65ddca4406b001, type: 3}
+  - {fileID: 2800000, guid: e0af1f7d88344f0498e0caad04cc157d, type: 3}
+  - {fileID: 2800000, guid: 240838c025aa41345a1ab94bcff9c0ee, type: 3}
+  efectos:
+  - {fileID: 2800000, guid: 6780c17a1b1d11e41844af637cab72d9, type: 3}
+  - {fileID: 2800000, guid: a453045e0974a91409163cf542198aba, type: 3}
+  - {fileID: 2800000, guid: 047cfe75defa5f34180dd824980f04a6, type: 3}
+  - {fileID: 2800000, guid: d8323d16c6b8eb842a011260eacc6972, type: 3}
+  sonidos:
+  - {fileID: 8300000, guid: 08742fc4e76928b43b97077fe5b8f426, type: 3}
+  - {fileID: 8300000, guid: d5fb0eed1d71fe749974ef0c5f6eb1e6, type: 3}
+  - {fileID: 8300000, guid: 6b556338ffb473d4db63d9e73e303272, type: 3}
+  - {fileID: 8300000, guid: e375f6bdee3816e4fb2d90d89bb84725, type: 3}
+  - {fileID: 8300000, guid: 45703adc1ed6b6d40b53dfd7154a5651, type: 3}
+  - {fileID: 8300000, guid: 2ae702b946b383a4292003e5307957e9, type: 3}
+  - {fileID: 8300000, guid: 0cac86aea1770b547a4775ba7c86b740, type: 3}
+  - {fileID: 8300000, guid: aae161d26693cc940b5da8f57d488df9, type: 3}
+  - {fileID: 8300000, guid: 305cf608a0e87674284a1e99367bdcf9, type: 3}
+  - {fileID: 8300000, guid: c98d614bc68113849b93346f02fa8c32, type: 3}
