@@ -94,7 +94,7 @@ Actualmente se puede probar una partida **local contra cinco bots**, con pantall
 ### Ejecutar
 
 1. Abre el proyecto con **Unity 6000.6.4f1**.
-2. Abre `Assets/Scenes/SampleScene.unity` y pulsa **Play**. El prototipo se inicializa automáticamente.
+2. Abre `Assets/Scenes/SampleScene.unity` y pulsa **Play**. La escena contiene el controlador y una vista de Operaciones con sus puntos de interacción; el menú aparece al iniciar la partida.
 3. Introduce un nombre de operador en la pantalla de acceso local. En la sala, elige si quieres jugar como Black Hat y pulsa **Iniciar partida**. Revisa tu rol y comienza las operaciones.
 
 ### Controles del prototipo
