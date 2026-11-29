@@ -5,10 +5,13 @@ public partial class BreachGame
 {
     static readonly string[] escenasSalas = { "ModuloOperaciones", "ModuloBaseDatos", "ModuloFirewall", "ModuloAutenticacion", "ModuloEnergia", "ModuloMonitoreo" };
     static readonly string[] nombresSalas = { "OPERACIONES", "BASE DE DATOS", "FIREWALL", "AUTENTICACIÓN", "ENERGÍA Y RED", "MONITOREO" };
-    static readonly Vector2 puertaSala = new Vector2(500, 535);
+    Vector2 puertaSala = new Vector2(500, 535);
+    Vector2 puntoReunion = new Vector2(460, 300);
     int salaPendiente = -1;
     bool selectorSalas;
     BreachModulo moduloActual;
+    SpriteRenderer fondoEscena;
+    Transform puertaEscena, consolaEscena, reunionEscena;
 
     static int SalaDelNodo(int nodo) { return nodo + 1; }
     static int NodoDeSala(int sala) { return sala >= 1 && sala <= 4 ? sala - 1 : -1; }
@@ -32,23 +35,58 @@ public partial class BreachGame
             return false;
         }
         SceneManager.LoadScene(escenasSalas[destino], LoadSceneMode.Single);
-        moduloActual = FindAnyObjectByType<BreachModulo>();
+        moduloActual = null; fondoEscena = null; puertaEscena=null; consolaEscena=null; reunionEscena=null;
         player.sala = destino;
         player.pos = new Vector2(500, 450);
         Notify("SALA: " + NombreSala(destino), 3);
         return true;
     }
 
+    bool PrepararVistaSala()
+    {
+        if (player == null) return false;
+        if (moduloActual == null || moduloActual.indice != player.sala) {
+            moduloActual = FindAnyObjectByType<BreachModulo>();
+            fondoEscena = null; puertaEscena=null; consolaEscena=null; reunionEscena=null;
+        }
+        if (moduloActual == null || moduloActual.indice != player.sala) return false;
+        if (fondoEscena == null) {
+            foreach (GameObject raiz in moduloActual.gameObject.scene.GetRootGameObjects()) {
+                if (raiz.name == "FondoModulo") fondoEscena = raiz.GetComponent<SpriteRenderer>();
+                else if (raiz.name == "PuntoPuerta") puertaEscena=raiz.transform;
+                else if (raiz.name == "PuntoConsola") consolaEscena=raiz.transform;
+                else if (raiz.name == "PuntoReunion") reunionEscena=raiz.transform;
+            }
+        }
+        if (puertaEscena != null) puertaSala=CoordenadaInterfaz(puertaEscena.position);
+        if (reunionEscena != null) puntoReunion=CoordenadaInterfaz(reunionEscena.position);
+        int indiceNodo=NodoDeSala(player.sala);
+        if (consolaEscena != null && indiceNodo>=0 && indiceNodo<nodes.Count) nodes[indiceNodo].pos=CoordenadaInterfaz(consolaEscena.position);
+        Camera camara = Camera.main;
+        if (fondoEscena == null || fondoEscena.sprite == null || !fondoEscena.enabled || camara == null) return false;
+        float escala=Mathf.Min(Screen.width/1280f,Screen.height/720f);
+        if (escala <= 0) return false;
+        float margenX=(Screen.width-1280*escala)/2f;
+        float margenY=(Screen.height-720*escala)/2f;
+        camara.rect=new Rect((margenX+10*escala)/Screen.width,(margenY+30*escala)/Screen.height,1000*escala/Screen.width,620*escala/Screen.height);
+        camara.orthographic=true; camara.orthographicSize=3.1f;
+        return true;
+    }
+
+    static Vector2 CoordenadaInterfaz(Vector3 posicion)
+    {
+        return new Vector2((posicion.x+5f)*100f,(3.1f-posicion.y)*100f);
+    }
+
     void DibujarSalaActual()
     {
-        if (moduloActual == null || moduloActual.indice != player.sala)
-            moduloActual = FindAnyObjectByType<BreachModulo>();
+        bool fondoNativo=PrepararVistaSala();
         Texture2D fondo = moduloActual != null ? moduloActual.fondo : null;
         int nodo = NodoDeSala(player.sala);
-        if (moduloActual != null && nodo >= 0 && nodes[nodo].down && moduloActual.fondoCaido != null)
-            fondo = moduloActual.fondoCaido;
-        if (fondo != null) GUI.DrawTexture(new Rect(0, 0, 1000, 620), fondo, ScaleMode.StretchToFill);
-        else DrawRect(new Rect(0, 0, 1000, 620), new Color(.025f, .055f, .1f));
+        bool mostrarCaida=moduloActual != null && nodo >= 0 && nodes[nodo].down && moduloActual.fondoCaido != null;
+        if (mostrarCaida) fondo=moduloActual.fondoCaido;
+        if (fondo != null && (!fondoNativo || mostrarCaida)) GUI.DrawTexture(new Rect(0, 0, 1000, 620), fondo, ScaleMode.StretchToFill);
+        else if (!fondoNativo) DrawRect(new Rect(0, 0, 1000, 620), new Color(.025f, .055f, .1f));
         Text(new Rect(30, 25, 400, 35), NombreSala(player.sala), label);
     }
 

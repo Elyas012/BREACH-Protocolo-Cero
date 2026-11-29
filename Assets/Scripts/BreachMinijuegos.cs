@@ -4,6 +4,7 @@ public partial class BreachGame
 {
     void CompletarAuditoria(Node nodo)
     {
+        if (!ReglasBreach.PuedeCompletarAuditoria(phase == Phase.Task, nodo.down, nodo.tasks, playerBlackhat)) return;
         ReproducirSonido(7);
         nodo.tasks++;
         tasksDone++;
@@ -14,7 +15,7 @@ public partial class BreachGame
 
     void DibujarMinijuego(Node nodo)
     {
-        TaskKind tipo = (TaskKind)((selectedNode * 3 + nodo.tasks) % 6);
+        TaskKind tipo = (TaskKind)ReglasBreach.TipoAuditoria(selectedNode, nodo.tasks);
         string titulo = new[] { "BLINDAJE SQL", "ESCUDO FIREWALL", "CERTIFICADOS TLS", "LOGS EN VIVO", "INTEGRIDAD SHA-256", "AUTENTICACIÓN MULTIFACTOR" }[(int)tipo];
         Marco(new Rect(320, 195, 640, 48), colorCian, 1);
         Text(new Rect(338, 208, 600, 30), titulo, label);
