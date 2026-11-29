@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Prototipo autónomo: no requiere prefabs, escenas ni paquetes adicionales.
-public class BreachGame : MonoBehaviour
+public partial class BreachGame : MonoBehaviour
 {
-    enum Phase { Menu, Playing, Task, Meeting, End }
+    enum Phase { Menu, Sala, Rol, Playing, Task, Meeting, End }
     enum TaskKind { Sql, Firewall, Tls, Logs, Hash, Auth }
     class Actor { public string name; public Vector2 pos, target; public Color color; public bool blackhat, alive = true; public int node; public float moveTimer, killTimer; }
     class Node { public string name; public Vector2 pos; public bool down; public int tasks; public float repair; public Color color; }
@@ -159,7 +159,7 @@ public class BreachGame : MonoBehaviour
         SetupStyles(); float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f); if(scale<=0)return;
         Matrix4x4 old=GUI.matrix; GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1280*scale)/2,(Screen.height-720*scale)/2,0),Quaternion.identity,new Vector3(scale,scale,1));
         DrawRect(new Rect(0,0,1280,720),background);
-        if(phase==Phase.Menu) DrawMenu(); else if(phase==Phase.End) DrawEnd(); else { DrawGame(); if(phase==Phase.Task) DrawTask(); if(phase==Phase.Meeting) DrawMeeting(); }
+        if(phase==Phase.Menu) DibujarAcceso(); else if(phase==Phase.Sala) DibujarSala(); else if(phase==Phase.Rol) DibujarRol(); else if(phase==Phase.End) DrawEnd(); else { DrawGame(); if(phase==Phase.Task) DrawTask(); if(phase==Phase.Meeting) DrawMeeting(); }
         GUI.matrix=old;
     }
     void DrawMenu() {
