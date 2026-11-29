@@ -234,19 +234,7 @@ public partial class BreachGame : MonoBehaviour
             DrawRect(new Rect(350,400,580*Mathf.Clamp01(n.repair/12),12),cyan);
             if(n.repair>=12) { n.down=false; phase=Phase.Playing; Notify(n.name+" restaurado."); }
         } else {
-            TaskKind kind=(TaskKind)((selectedNode*3+n.tasks)%6);
-            string prompt=""; string[] options=null; int correct=0;
-            switch(kind) {
-                case TaskKind.Sql: prompt="BLINDAJE SQL\nSelecciona la consulta parametrizada."; options=new[]{"SELECT * FROM users WHERE id = ' + id","SELECT * FROM users WHERE id = @id","SELECT * FROM users WHERE id = ' OR 1=1"}; correct=1; break;
-                case TaskKind.Firewall: prompt="ESCUDO DE PAQUETES\nBloquea la fuente con trÃ¡fico anÃ³malo."; options=new[]{"192.168.1.8  Â·  2 solicitudes/s","10.0.0.4  Â·  1 solicitud/s","203.0.113.9  Â·  9000 solicitudes/s"}; correct=2; break;
-                case TaskKind.Tls: prompt="CERTIFICADOS TLS\nSelecciona el certificado vigente."; options=new[]{"Certificado revocado","Certificado vÃ¡lido y confiable","Certificado caducado"}; correct=1; break;
-                case TaskKind.Logs: prompt="INSPECCIÃ“N DE LOGS\nIdentifica el evento sospechoso."; options=new[]{"LOGIN_SUCCESS  Â·  1 intento","FILE_READ  Â·  usuario autorizado","FAILED_LOGIN  Â·  50 intentos"}; correct=2; break;
-                case TaskKind.Hash: prompt="VERIFICACIÃ“N DE INTEGRIDAD\nOriginal: A7F3-8B12    Descarga: A7F3-8B1F"; options=new[]{"VALIDAR: coinciden","CUARENTENA: no coinciden","IGNORAR el resultado"}; correct=1; break;
-                default: prompt="AUTENTICACIÃ“N MULTIFACTOR\nÂ¿CuÃ¡l aÃ±ade un segundo factor?"; options=new[]{"Otra contraseÃ±a igual","ContraseÃ±a + cÃ³digo temporal","Solo el nombre de usuario"}; correct=1; break;
-            }
-            Text(new Rect(320,205,640,75),prompt,label);
-            for(int i=0;i<options.Length;i++) if(Btn(new Rect(330,300+i*60,620,48),options[i])) { if(i==correct) { n.tasks++; tasksDone++; phase=Phase.Playing; Notify("Tarea completada: "+n.name+"."); CheckWin(); } else taskFeedback="Respuesta incorrecta. Analiza la pista y vuelve a intentarlo."; }
-            Text(new Rect(330,500,620,45),taskFeedback,small);
+            DibujarMinijuego(n);
         }
         if(Btn(new Rect(780,555,170,38),"CERRAR [ESC]")) phase=Phase.Playing;
     }
