@@ -1,0 +1,111 @@
+﻿# BREACH: Protocolo Cero
+
+**BREACH: Protocolo Cero** es un proyecto de juego multijugador asimétrico que combina deducción social, sabotaje y simulación de ciberseguridad. En un centro de datos, los analistas de un SOC intentan mantener en funcionamiento la infraestructura y completar una auditoría, mientras uno o dos **Black Hats** se infiltran, sabotean los servicios y eliminan jugadores.
+
+La idea central es **«si te mata, se cae el servidor»**: cada analista está vinculado a un nodo vital. Cuando es eliminado, su servicio queda fuera de línea y altera el entorno para todos. Los supervivientes deben decidir entre reparar la infraestructura, completar sus tareas y descubrir al infiltrado antes de que el sistema colapse.
+
+> **Estado actual:** existe un prototipo local con bots. El multijugador, las cuentas y varias mecánicas descritas a continuación son objetivos del proyecto, no funciones ya implementadas. Consulta [Estado del prototipo](#estado-del-prototipo) para conocer lo que se puede probar hoy.
+
+## Propuesta de valor
+
+- **Aprender jugando:** traducir conceptos de ciberseguridad a tareas visuales y accesibles, útiles para introducir temas de seguridad sin convertir cada partida en un laboratorio técnico.
+- **Deducción social con consecuencias:** cada baja afecta a un servicio y obliga al equipo a redistribuir sus prioridades.
+- **Público objetivo:** jugadores de PC interesados en partidas cooperativas y competitivas, además de universidades, bootcamps y equipos de formación que puedan utilizar el juego como apoyo educativo.
+- **Modelo comercial propuesto:** venta directa en plataformas como Steam o itch.io y, a futuro, licencias institucionales con métricas de aprendizaje. Estos planes están sujetos a validación.
+
+## Diseño de la partida
+
+El concepto contempla partidas de **4 a 8 jugadores** en un mapa cenital o isométrico, con uno o dos Black Hats y el resto como analistas SOC. Los jugadores recorren un centro de datos con salas de servidores, perímetro, bóveda de datos y monitoreo. La visión limitada y los pasillos generan oportunidades para el engaño y las emboscadas.
+
+La partida alterna dos fases:
+
+1. **Operaciones:** los analistas realizan tareas breves de seguridad y reparan servicios; los Black Hats fingen trabajar, sabotean y buscan oportunidades para eliminar.
+2. **Comité de crisis:** al reportar un cuerpo o convocar una reunión, los jugadores debaten y votan para expulsar a un sospechoso.
+
+Cada analista recibe un nodo asociado. Al caer, deja ese nodo fuera de línea y los analistas vivos deben acudir a su consola para restaurarlo. El jugador eliminado pasa a **modo proceso zombi o respaldo**: puede terminar tareas pendientes, pero no reparar nodos ni participar en las reuniones.
+
+### Nodos y consecuencias propuestas
+
+| Nodo | Ejemplo de efecto al quedar fuera de línea |
+| --- | --- |
+| Base de datos | Se pierde el acceso al registro de auditoría de puertas y salas. |
+| Firewall o perímetro | Se habilitan accesos rápidos o conductos para los Black Hats. |
+| Autenticación | Los fallos de permisos dificultan o retrasan las tareas. |
+| Energía y red | Se produce un apagón parcial y disminuye la visión de los analistas. |
+| Monitoreo | Las cámaras y el mapa táctico dejan de mostrar información. |
+
+La selección definitiva de nodos y sus efectos se ajustará durante el desarrollo; el MVP plantea comenzar con cuatro.
+
+### Tareas de seguridad propuestas
+
+Los minijuegos se inspiran en las interacciones rápidas de *Among Us* y buscan durar aproximadamente entre 8 y 15 segundos:
+
+| Tarea | Interacción propuesta | Concepto que representa |
+| --- | --- | --- |
+| Blindaje SQL | Sustituir partes vulnerables de una consulta por parámetros. | Prevención de inyección SQL. |
+| Escudo de paquetes | Identificar y bloquear tráfico anómalo antes de saturar un servicio. | Filtrado de tráfico y mitigación de DDoS. |
+| Certificados TLS | Identificar o emparejar elementos válidos de una conexión segura. | Certificados y protección de datos en tránsito. |
+| Inspección de logs | Encontrar eventos sospechosos entre registros. | Monitoreo y análisis de incidentes. |
+| Verificación de integridad | Comparar una huella con la referencia y decidir si se pone en cuarentena. | Comprobación de integridad de archivos. |
+| Autenticación multifactor | Completar una verificación con contraseña y código temporal. | Control de acceso y factores de autenticación. |
+
+Son **simulaciones de juego**, diseñadas para transmitir conceptos de forma sencilla; no sustituyen la práctica técnica real.
+
+### Habilidades del Black Hat
+
+- **Exploit:** eliminar a un analista cercano y provocar la caída de su nodo, con un tiempo de reutilización.
+- **Malware:** sabotear un nodo y obligar a los analistas a responder.
+- **Spoofing:** adoptar temporalmente la apariencia de otro jugador para confundir a los testigos.
+
+### Condiciones de victoria
+
+- **Analistas SOC:** completar la auditoría de seguridad o expulsar a todos los Black Hats.
+- **Black Hats:** alcanzar la paridad con los analistas activos o mantener varios nodos críticos caídos hasta provocar un *Kernel Panic*.
+
+El material de diseño menciona tanto 40 como 45 segundos para el colapso con tres nodos caídos. El prototipo usa **40 segundos**; la duración definitiva queda pendiente de equilibrio.
+
+## Arquitectura y seguridad previstas
+
+El proyecto utiliza Unity y C#. Para la versión multijugador se contempla Mirror o una alternativa de red con **autoridad de servidor**, de modo que el servidor valide acciones críticas como movimientos, tareas, eliminaciones y cambios de rol. La tecnología definitiva aún no está seleccionada.
+
+También se contempla una API independiente para cuentas, salas y estadísticas, con una base de datos relacional. La seguridad real del producto debe diseñarse y verificarse durante su implementación:
+
+- Contraseñas almacenadas en el servidor mediante Argon2id o BCrypt con salt; las credenciales deben viajar protegidas mediante TLS.
+- Sesiones mediante tokens firmados y, si se implementa, un segundo factor como TOTP. Un JWT es un token de sesión y no constituye por sí solo autenticación multifactor.
+- Comunicación protegida mediante TLS/WSS o un transporte seguro adecuado, y validación de las acciones en el servidor.
+- Separación entre autenticación, persistencia y salas de juego para reducir el impacto de fallos.
+
+Estas medidas son **objetivos de arquitectura**, no características de seguridad implementadas o auditadas actualmente.
+
+## Hoja de ruta propuesta
+
+1. **Prototipo de jugabilidad:** movimiento, tareas, nodos, sabotajes, reuniones y condiciones de victoria.
+2. **Multijugador:** sala para 4 a 8 jugadores, sincronización, roles y validación autoritativa.
+3. **Cuentas y backend:** registro, inicio de sesión, sesiones y persistencia de usuarios y partidas.
+4. **Contenido y equilibrio:** minijuegos interactivos, efectos de cada nodo, mapa, arte, audio y pruebas con jugadores.
+5. **Posibles funciones educativas:** métricas para instituciones y herramientas de seguimiento, sujetas a diseño y validación.
+
+## Estado del prototipo
+
+Actualmente se puede probar una partida **local contra cinco bots**. Incluye un mapa generado por código, cuatro nodos, selección de rol, preguntas de seguridad, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. Los gráficos y el comportamiento de los bots son provisionales.
+
+**Todavía no incluye:** multijugador en red, chat, backend, registro, autenticación real ni todos los efectos y minijuegos planteados en el diseño.
+
+### Ejecutar
+
+1. Abre el proyecto con **Unity 6000.6.4f1**.
+2. Abre `Assets/Scenes/SampleScene.unity` y pulsa **Play**. El prototipo se inicializa automáticamente.
+3. Elige jugar como analista o Black Hat.
+
+### Controles del prototipo
+
+| Acción | Control |
+| --- | --- |
+| Moverse | WASD o flechas |
+| Interactuar con una consola | E |
+| Reportar un cuerpo o convocar reunión cerca de la mesa | R |
+| Eliminar a un analista cercano, como Black Hat | Q |
+| Sabotear el nodo activo más cercano, como Black Hat | F |
+| Activar spoofing, como Black Hat | X |
+
+Los analistas ganan al completar **12 tareas** o expulsar al Black Hat. El Black Hat gana al alcanzar la paridad o mantener **tres nodos caídos durante 40 segundos**. Para reparar un nodo, mantén pulsado el botón de reinicio durante 12 segundos.
