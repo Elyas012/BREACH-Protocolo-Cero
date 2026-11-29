@@ -1,0 +1,38 @@
+{
+  "project": "BREACH: Protocolo Cero",
+  "format": "PNG RGBA 2D + WAV + JSON",
+  "totalFiles": 324,
+  "categories": {
+    "personajes": 6,
+    "frames": 24,
+    "spritesheets": 7,
+    "poses": 30,
+    "conceptos": 6,
+    "miniaturas": 6,
+    "tiles": 13,
+    "paredes": 9,
+    "objetos": 27,
+    "iconos": 120,
+    "ui": 15,
+    "minigames": 12,
+    "mapas": 2,
+    "zonas": 9,
+    "efectos": 4,
+    "wav": 10,
+    "referencias": 15
+  },
+  "sizeUncompressedBytes": 4712081,
+  "sections": [
+    "LEEME_PRIMERO.md",
+    "08_Sonidos_SFX",
+    "09_Unity",
+    "03_Objetos_Interactivos",
+    "07_Efectos_2D",
+    "00_Referencias_Pantallas_Canva",
+    "01_Personajes",
+    "06_Mapas_2D",
+    "02_Tilesets",
+    "05_Minigames",
+    "04_UI"
+  ]
+}

@@ -1,0 +1,998 @@
+{
+  "blackhat_red": {
+    "size": [
+      128,
+      128
+    ],
+    "animations": {
+      "walk": {
+        "sheet": "caminar_4_direcciones_4_frames.png",
+        "directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "framesPerDirection": 4,
+        "fps": 8,
+        "frames": [
+          {
+            "name": "down_0",
+            "x": 0,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 0
+          },
+          {
+            "name": "down_1",
+            "x": 128,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 1
+          },
+          {
+            "name": "down_2",
+            "x": 256,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 2
+          },
+          {
+            "name": "down_3",
+            "x": 384,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 3
+          },
+          {
+            "name": "left_0",
+            "x": 0,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 0
+          },
+          {
+            "name": "left_1",
+            "x": 128,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 1
+          },
+          {
+            "name": "left_2",
+            "x": 256,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 2
+          },
+          {
+            "name": "left_3",
+            "x": 384,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 3
+          },
+          {
+            "name": "right_0",
+            "x": 0,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 0
+          },
+          {
+            "name": "right_1",
+            "x": 128,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 1
+          },
+          {
+            "name": "right_2",
+            "x": 256,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 2
+          },
+          {
+            "name": "right_3",
+            "x": 384,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 3
+          },
+          {
+            "name": "up_0",
+            "x": 0,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 0
+          },
+          {
+            "name": "up_1",
+            "x": 128,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 1
+          },
+          {
+            "name": "up_2",
+            "x": 256,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 2
+          },
+          {
+            "name": "up_3",
+            "x": 384,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 3
+          }
+        ]
+      },
+      "idle": "idle.png"
+    }
+  },
+  "soc_cyan": {
+    "size": [
+      128,
+      128
+    ],
+    "animations": {
+      "walk": {
+        "sheet": "caminar_4_direcciones_4_frames.png",
+        "directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "framesPerDirection": 4,
+        "fps": 8,
+        "frames": [
+          {
+            "name": "down_0",
+            "x": 0,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 0
+          },
+          {
+            "name": "down_1",
+            "x": 128,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 1
+          },
+          {
+            "name": "down_2",
+            "x": 256,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 2
+          },
+          {
+            "name": "down_3",
+            "x": 384,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 3
+          },
+          {
+            "name": "left_0",
+            "x": 0,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 0
+          },
+          {
+            "name": "left_1",
+            "x": 128,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 1
+          },
+          {
+            "name": "left_2",
+            "x": 256,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 2
+          },
+          {
+            "name": "left_3",
+            "x": 384,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 3
+          },
+          {
+            "name": "right_0",
+            "x": 0,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 0
+          },
+          {
+            "name": "right_1",
+            "x": 128,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 1
+          },
+          {
+            "name": "right_2",
+            "x": 256,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 2
+          },
+          {
+            "name": "right_3",
+            "x": 384,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 3
+          },
+          {
+            "name": "up_0",
+            "x": 0,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 0
+          },
+          {
+            "name": "up_1",
+            "x": 128,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 1
+          },
+          {
+            "name": "up_2",
+            "x": 256,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 2
+          },
+          {
+            "name": "up_3",
+            "x": 384,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 3
+          }
+        ]
+      },
+      "idle": "idle.png"
+    }
+  },
+  "admin_green": {
+    "size": [
+      128,
+      128
+    ],
+    "animations": {
+      "walk": {
+        "sheet": "caminar_4_direcciones_4_frames.png",
+        "directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "framesPerDirection": 4,
+        "fps": 8,
+        "frames": [
+          {
+            "name": "down_0",
+            "x": 0,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 0
+          },
+          {
+            "name": "down_1",
+            "x": 128,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 1
+          },
+          {
+            "name": "down_2",
+            "x": 256,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 2
+          },
+          {
+            "name": "down_3",
+            "x": 384,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 3
+          },
+          {
+            "name": "left_0",
+            "x": 0,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 0
+          },
+          {
+            "name": "left_1",
+            "x": 128,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 1
+          },
+          {
+            "name": "left_2",
+            "x": 256,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 2
+          },
+          {
+            "name": "left_3",
+            "x": 384,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 3
+          },
+          {
+            "name": "right_0",
+            "x": 0,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 0
+          },
+          {
+            "name": "right_1",
+            "x": 128,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 1
+          },
+          {
+            "name": "right_2",
+            "x": 256,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 2
+          },
+          {
+            "name": "right_3",
+            "x": 384,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 3
+          },
+          {
+            "name": "up_0",
+            "x": 0,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 0
+          },
+          {
+            "name": "up_1",
+            "x": 128,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 1
+          },
+          {
+            "name": "up_2",
+            "x": 256,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 2
+          },
+          {
+            "name": "up_3",
+            "x": 384,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 3
+          }
+        ]
+      },
+      "idle": "idle.png"
+    }
+  },
+  "auditor_yellow": {
+    "size": [
+      128,
+      128
+    ],
+    "animations": {
+      "walk": {
+        "sheet": "caminar_4_direcciones_4_frames.png",
+        "directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "framesPerDirection": 4,
+        "fps": 8,
+        "frames": [
+          {
+            "name": "down_0",
+            "x": 0,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 0
+          },
+          {
+            "name": "down_1",
+            "x": 128,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 1
+          },
+          {
+            "name": "down_2",
+            "x": 256,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 2
+          },
+          {
+            "name": "down_3",
+            "x": 384,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 3
+          },
+          {
+            "name": "left_0",
+            "x": 0,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 0
+          },
+          {
+            "name": "left_1",
+            "x": 128,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 1
+          },
+          {
+            "name": "left_2",
+            "x": 256,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 2
+          },
+          {
+            "name": "left_3",
+            "x": 384,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 3
+          },
+          {
+            "name": "right_0",
+            "x": 0,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 0
+          },
+          {
+            "name": "right_1",
+            "x": 128,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 1
+          },
+          {
+            "name": "right_2",
+            "x": 256,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 2
+          },
+          {
+            "name": "right_3",
+            "x": 384,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 3
+          },
+          {
+            "name": "up_0",
+            "x": 0,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 0
+          },
+          {
+            "name": "up_1",
+            "x": 128,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 1
+          },
+          {
+            "name": "up_2",
+            "x": 256,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 2
+          },
+          {
+            "name": "up_3",
+            "x": 384,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 3
+          }
+        ]
+      },
+      "idle": "idle.png"
+    }
+  },
+  "iam_purple": {
+    "size": [
+      128,
+      128
+    ],
+    "animations": {
+      "walk": {
+        "sheet": "caminar_4_direcciones_4_frames.png",
+        "directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "framesPerDirection": 4,
+        "fps": 8,
+        "frames": [
+          {
+            "name": "down_0",
+            "x": 0,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 0
+          },
+          {
+            "name": "down_1",
+            "x": 128,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 1
+          },
+          {
+            "name": "down_2",
+            "x": 256,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 2
+          },
+          {
+            "name": "down_3",
+            "x": 384,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 3
+          },
+          {
+            "name": "left_0",
+            "x": 0,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 0
+          },
+          {
+            "name": "left_1",
+            "x": 128,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 1
+          },
+          {
+            "name": "left_2",
+            "x": 256,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 2
+          },
+          {
+            "name": "left_3",
+            "x": 384,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 3
+          },
+          {
+            "name": "right_0",
+            "x": 0,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 0
+          },
+          {
+            "name": "right_1",
+            "x": 128,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 1
+          },
+          {
+            "name": "right_2",
+            "x": 256,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 2
+          },
+          {
+            "name": "right_3",
+            "x": 384,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 3
+          },
+          {
+            "name": "up_0",
+            "x": 0,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 0
+          },
+          {
+            "name": "up_1",
+            "x": 128,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 1
+          },
+          {
+            "name": "up_2",
+            "x": 256,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 2
+          },
+          {
+            "name": "up_3",
+            "x": 384,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 3
+          }
+        ]
+      },
+      "idle": "idle.png"
+    }
+  },
+  "engineer_blue": {
+    "size": [
+      128,
+      128
+    ],
+    "animations": {
+      "walk": {
+        "sheet": "caminar_4_direcciones_4_frames.png",
+        "directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "framesPerDirection": 4,
+        "fps": 8,
+        "frames": [
+          {
+            "name": "down_0",
+            "x": 0,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 0
+          },
+          {
+            "name": "down_1",
+            "x": 128,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 1
+          },
+          {
+            "name": "down_2",
+            "x": 256,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 2
+          },
+          {
+            "name": "down_3",
+            "x": 384,
+            "y": 0,
+            "width": 128,
+            "height": 128,
+            "direction": "down",
+            "frame": 3
+          },
+          {
+            "name": "left_0",
+            "x": 0,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 0
+          },
+          {
+            "name": "left_1",
+            "x": 128,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 1
+          },
+          {
+            "name": "left_2",
+            "x": 256,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 2
+          },
+          {
+            "name": "left_3",
+            "x": 384,
+            "y": 128,
+            "width": 128,
+            "height": 128,
+            "direction": "left",
+            "frame": 3
+          },
+          {
+            "name": "right_0",
+            "x": 0,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 0
+          },
+          {
+            "name": "right_1",
+            "x": 128,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 1
+          },
+          {
+            "name": "right_2",
+            "x": 256,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 2
+          },
+          {
+            "name": "right_3",
+            "x": 384,
+            "y": 256,
+            "width": 128,
+            "height": 128,
+            "direction": "right",
+            "frame": 3
+          },
+          {
+            "name": "up_0",
+            "x": 0,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 0
+          },
+          {
+            "name": "up_1",
+            "x": 128,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 1
+          },
+          {
+            "name": "up_2",
+            "x": 256,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 2
+          },
+          {
+            "name": "up_3",
+            "x": 384,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "direction": "up",
+            "frame": 3
+          }
+        ]
+      },
+      "idle": "idle.png"
+    }
+  }
+}
