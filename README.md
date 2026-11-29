@@ -1,4 +1,4 @@
-﻿# BREACH: Protocolo Cero
+# BREACH: Protocolo Cero
 
 **BREACH: Protocolo Cero** es un proyecto de juego multijugador asimétrico que combina deducción social, sabotaje y simulación de ciberseguridad. En un centro de datos, los analistas de un SOC intentan mantener en funcionamiento la infraestructura y completar una auditoría, mientras uno o dos **Black Hats** se infiltran, sabotean los servicios y eliminan jugadores.
 
@@ -87,7 +87,7 @@ Estas medidas son **objetivos de arquitectura**, no características de segurida
 
 ## Estado del prototipo
 
-Actualmente se puede probar una partida **local contra cinco bots**. Incluye un mapa generado por código, cuatro nodos, selección de rol, preguntas de seguridad, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. Los gráficos y el comportamiento de los bots son provisionales.
+Actualmente se puede probar una partida **local contra cinco bots**, con pantallas de acceso de demostraci?n, sala de espera, asignaci?n de rol, partida, auditor?as, reuni?n y resultado inspiradas en el documento de referencia. Incluye un mapa generado por código, cuatro nodos, selección de rol, preguntas de seguridad, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. Los gráficos y el comportamiento de los bots son provisionales.
 
 **Todavía no incluye:** multijugador en red, chat, backend, registro, autenticación real ni todos los efectos y minijuegos planteados en el diseño.
 
@@ -95,7 +95,7 @@ Actualmente se puede probar una partida **local contra cinco bots**. Incluye un 
 
 1. Abre el proyecto con **Unity 6000.6.4f1**.
 2. Abre `Assets/Scenes/SampleScene.unity` y pulsa **Play**. El prototipo se inicializa automáticamente.
-3. Elige jugar como analista o Black Hat.
+3. Introduce un nombre de operador en la pantalla de acceso local. En la sala, elige si quieres jugar como Black Hat y pulsa **Iniciar partida**. Revisa tu rol y comienza las operaciones.
 
 ### Controles del prototipo
 
