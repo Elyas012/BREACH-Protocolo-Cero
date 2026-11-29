@@ -121,6 +121,6 @@ public partial class BreachGame
         Text(new Rect(490, 475, 360, 40), playerBlackhat ? "IDENTIDAD Y ACCIONES OCULTAS" : "NODO ASIGNADO: " + nodes[player.node].name, small);
         Text(new Rect(980, 185, 200, 30), "ROL OCULTO", label);
         Avatar(1000, 235, 150, playerBlackhat ? colors[0] : colorRojo, !playerBlackhat);
-        if (BotonColor(new Rect(425, 625, 430, 48), "COMENZAR OPERACIONES", colorVerde)) phase = Phase.Playing;
+        if (BotonColor(new Rect(425, 625, 430, 48), "COMENZAR OPERACIONES", colorVerde)) { phase = Phase.Playing; SolicitarSala(0); }
     }
 }

@@ -83,6 +83,13 @@ public partial class BreachGame
         else GUI.DrawTexture(zona, textura, ScaleMode.ScaleToFit);
     }
 
+    void DibujarCuerpo(Rect zona, int indice)
+    {
+        if (recursos != null && recursos.eliminados != null && indice >= 0 && indice < recursos.eliminados.Length && recursos.eliminados[indice] != null)
+            GUI.DrawTexture(zona, recursos.eliminados[indice], ScaleMode.ScaleToFit);
+        else DrawRect(zona, colors[Mathf.Clamp(indice, 0, colors.Length - 1)]);
+    }
+
     void ActivarEfecto(int tipo, int nodo)
     {
         indiceEfecto = tipo;

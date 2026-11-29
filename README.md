@@ -87,7 +87,7 @@ Estas medidas son **objetivos de arquitectura**, no características de segurida
 
 ## Estado del prototipo
 
-Actualmente se puede probar una partida **local contra cinco bots**, con pantallas de acceso de demostración, sala de espera, asignación de rol, partida, auditorías, reunión y resultado inspiradas en el documento de referencia. Incluye un mapa generado por código, cuatro nodos, selección de rol, preguntas de seguridad, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. La partida utiliza el mapa, los personajes animados, paneles, iconos y sonidos del paquete de assets. El comportamiento de los bots y algunas interacciones son provisionales; las colisiones del mapa no están implementadas.
+Actualmente se puede probar una partida **local contra cinco bots**, con pantallas de acceso de demostración, sala de espera, asignación de rol, partida, auditorías, reunión y resultado inspiradas en el documento de referencia. Incluye un mapa generado por código, cuatro nodos, selección de rol, preguntas de seguridad, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. La partida utiliza seis escenas independientes con fondos de habitación, personajes animados, paneles, iconos y sonidos del paquete de assets. El comportamiento de los bots y algunas interacciones son provisionales; las colisiones del mapa no están implementadas.
 
 **Todavía no incluye:** multijugador en red, chat, backend, registro, autenticación real ni todos los efectos y minijuegos planteados en el diseño.
 
@@ -102,10 +102,12 @@ Actualmente se puede probar una partida **local contra cinco bots**, con pantall
 | Acción | Control |
 | --- | --- |
 | Moverse | WASD o flechas |
-| Interactuar con una consola | E |
+| Interactuar con una consola o cambiar de sala desde la puerta | E |
 | Reportar un cuerpo o convocar reunión cerca de la mesa | R |
 | Eliminar a un analista cercano, como Black Hat | Q |
-| Sabotear el nodo activo más cercano, como Black Hat | F |
+| Sabotear el nodo de la sala actual, como Black Hat | F |
 | Activar spoofing, como Black Hat | X |
+
+Las escenas de las habitaciones están en `Assets/Scenes/Modulos`. Inicia desde `SampleScene`, comienza la partida en Operaciones y acércate a la puerta inferior para elegir otra sala. Los operadores, cuerpos, reportes y eliminaciones se limitan a la sala actual; los nodos y la partida mantienen su estado al cambiar de escena. Los bots pueden presenciar eliminaciones y reportar cuerpos. La privacidad es una mecánica del prototipo local: todavía no hay multijugador ni aislamiento de red.
 
 Los analistas ganan al completar **12 tareas** o expulsar al Black Hat. El Black Hat gana al alcanzar la paridad o mantener **tres nodos caídos durante 40 segundos**. Para reparar un nodo, mantén pulsado el botón de reinicio durante 12 segundos.
