@@ -1,3 +1,5 @@
+// Codigo conservado del prototipo 2D; la version 3D usa sus propias implementaciones.
+#if BREACH_PROTOTIPO_2D
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -106,3 +108,4 @@ public partial class BreachGame
         if (Btn(new Rect(465, 515, 350, 42), "CANCELAR")) selectorSalas = false;
     }
 }
+#endif

@@ -1,3 +1,5 @@
+// Codigo conservado del prototipo 2D; la version 3D usa sus propias implementaciones.
+#if BREACH_PROTOTIPO_2D
 using UnityEngine;
 
 // Pantallas de presentación para el prototipo local. No manejan credenciales reales.
@@ -124,3 +126,4 @@ public partial class BreachGame
         if (BotonColor(new Rect(425, 625, 430, 48), "COMENZAR OPERACIONES", colorVerde)) { phase = Phase.Playing; SolicitarSala(0); }
     }
 }
+#endif

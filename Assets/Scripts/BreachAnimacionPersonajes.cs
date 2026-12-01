@@ -1,3 +1,5 @@
+// Codigo conservado del prototipo 2D; la version 3D usa sus propias implementaciones.
+#if BREACH_PROTOTIPO_2D
 using UnityEngine;
 
 public partial class BreachGame
@@ -52,3 +54,4 @@ public partial class BreachGame
         for(int i=0;i<animadoresActivos.Length;i++) if(animadoresActivos[i]!=null) animadoresActivos[i].gameObject.SetActive(false);
     }
 }
+#endif

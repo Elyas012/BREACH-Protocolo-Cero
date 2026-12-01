@@ -1,3 +1,5 @@
+// Codigo conservado del prototipo 2D; la version 3D usa sus propias implementaciones.
+#if BREACH_PROTOTIPO_2D
 using UnityEngine;
 
 public partial class BreachGame
@@ -64,3 +66,4 @@ public partial class BreachGame
         if (step >= 2 && BotonColor(new Rect(400, 515, 440, 40), tipo == TaskKind.Sql ? "VALIDAR CONSULTA" : "COMPLETAR AUDITORÍA", colorVerde)) CompletarAuditoria(nodo);
     }
 }
+#endif

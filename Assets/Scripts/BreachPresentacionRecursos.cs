@@ -1,3 +1,5 @@
+// Codigo conservado del prototipo 2D; la version 3D usa sus propias implementaciones.
+#if BREACH_PROTOTIPO_2D
 using UnityEngine;
 
 public partial class BreachGame
@@ -112,3 +114,4 @@ public partial class BreachGame
             GUI.DrawTexture(new Rect(900, 202, 44, 32), recursos.minijuegos[indice], ScaleMode.ScaleToFit);
     }
 }
+#endif

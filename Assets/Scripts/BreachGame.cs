@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 public partial class BreachGame : MonoBehaviour
 {
     enum Phase { Menu, Playing, Task, Meeting, End }
-    class Actor { public string name; public Vector2 pos, target; public Color color; public bool blackhat, alive = true; public int node, targetNode = -1; public float moveTimer, killTimer; }
+    class Actor { public string name; public Vector2 pos, target, posicionCuerpo; public Color color; public bool blackhat, alive = true, expulsado, reportado; public int node, targetNode = -1, sospechoso = -1; public float moveTimer, killTimer; }
     class Node { public string name; public Vector2 pos; public bool down; public int tasks; public float repair; public Color color; }
     Phase phase = Phase.Menu;
     readonly List<Actor> actors = new List<Actor>();
@@ -16,7 +16,7 @@ public partial class BreachGame : MonoBehaviour
     Texture2D pixel;
     GUIStyle label, title, small, center, mapName, mapShadow, muted;
     Actor player;
-    int selectedNode, tasksDone, meetingVote = -1, lastKiller = -1;
+    int selectedNode, tasksDone, meetingVote = -1;
     float panic, messageTime, meetingTime, killCooldown, sabotageCooldown, spoofTime;
     string message = "", result = "";
     bool playerBlackhat, won, stylesReady;
@@ -28,7 +28,7 @@ public partial class BreachGame : MonoBehaviour
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot() { if (FindAnyObjectByType<BreachGame>() == null) new GameObject("BREACH Game").AddComponent<BreachGame>(); }
-    void Awake() { Application.targetFrameRate = 60; pixel = new Texture2D(1,1); pixel.SetPixel(0,0,Color.white); pixel.Apply(); CreateWorld(); }
+    void Awake() { PrepararAudio(); Application.targetFrameRate = 60; pixel = new Texture2D(1,1); pixel.SetPixel(0,0,Color.white); pixel.Apply(); CreateWorld(); }
     void OnDestroy()
     {
         if (pixel != null) Destroy(pixel);
@@ -47,7 +47,7 @@ public partial class BreachGame : MonoBehaviour
         stylesReady = true;
     }
     void StartGame(bool blackhat) {
-        playerBlackhat = blackhat; actors.Clear(); nodes.Clear(); tasksDone = 0; panic = 0; killCooldown = 0; sabotageCooldown = 0; spoofTime = 0; lastKiller = -1;
+        playerBlackhat = blackhat; actors.Clear(); nodes.Clear(); tasksDone = 0; panic = 0; killCooldown = 0; sabotageCooldown = 0; spoofTime = 0;
         CreateNodes();
         for(int i=0;i<6;i++) actors.Add(new Actor { name=names[i], color=colors[i], pos=new Vector2(415+(i%3)*85, 255+(i/3)*110), node=i%4, killTimer=18+i*2 });
         player=actors[0]; player.blackhat=blackhat;
@@ -58,8 +58,6 @@ public partial class BreachGame : MonoBehaviour
     bool Press(Key key) { return Keyboard.current != null && Keyboard.current[key].wasPressedThisFrame; }
     bool Held(Key key) { return Keyboard.current != null && Keyboard.current[key].isPressed; }
     void Update() {
-        if (ProcesarCambioDeSala()) return;
-        if (phase==Phase.Playing || phase==Phase.Task || phase==Phase.Meeting) PrepararVistaSala();
         float dt=Time.deltaTime; messageTime-=dt;
         if (phase==Phase.Meeting) { meetingTime-=dt; if(meetingTime<=0) ResolveMeeting(); return; }
         if (phase == Phase.Task)
@@ -93,7 +91,6 @@ public partial class BreachGame : MonoBehaviour
         if (phase!=Phase.Playing && phase!=Phase.Task) return;
         UpdateBots(dt);
         if (phase!=Phase.Playing && phase!=Phase.Task) return;
-        if (phase==Phase.Task) ActualizarTarea(dt);
         if (phase!=Phase.Playing && phase!=Phase.Task) return;
         int down=0; foreach(var n in nodes) if(n.down) down++;
         panic=ReglasBreach.ActualizarPanico(panic,down,dt);
@@ -101,9 +98,8 @@ public partial class BreachGame : MonoBehaviour
         CheckWin();
     }
     void Interact() {
-        if (Vector2.Distance(player.pos, puertaSala)<85) { selectorSalas=true; return; }
         int nearest=-1; float distance=85;
-        for(int i=0;i<nodes.Count;i++) { if (SalaDelNodo(i)!=player.sala) continue; float d=Vector2.Distance(player.pos,nodes[i].pos); if(d<distance){distance=d;nearest=i;} }
+        for(int i=0;i<nodes.Count;i++) { float d=Vector2.Distance(player.pos,nodes[i].pos); if(d<distance){distance=d;nearest=i;} }
         if(nearest<0) { Notify("Acércate a una consola y pulsa E."); return; }
         var n=nodes[nearest]; selectedNode=nearest;
         if(n.down) { if(!player.alive) { Notify("Un proceso zombi no puede reparar nodos."); return; } if(playerBlackhat) { Notify("Los Black Hats no pueden reparar nodos."); return; } n.repair=0; lastRepairFrame=-1; phase=Phase.Task; return; }
@@ -115,7 +111,7 @@ public partial class BreachGame : MonoBehaviour
         for(int i=1;i<actors.Count;i++) {
             Actor a=actors[i]; if(!a.alive) continue;
             if (!a.blackhat) {
-                foreach (var cuerpo in actors) if (!cuerpo.alive && !cuerpo.expulsado && !cuerpo.reportado && cuerpo.salaCuerpo==a.sala && Vector2.Distance(a.pos,cuerpo.posicionCuerpo)<45) {
+                foreach (var cuerpo in actors) if (!cuerpo.alive && !cuerpo.expulsado && !cuerpo.reportado && Vector2.Distance(a.pos,cuerpo.posicionCuerpo)<45) {
                     cuerpo.reportado=true; BeginMeeting("INCIDENTE REPORTADO"); return;
                 }
             }
@@ -158,37 +154,38 @@ public partial class BreachGame : MonoBehaviour
             a.pos = MoveOnMap(a.pos, Vector2.ClampMagnitude(destination - a.pos, 80 * dt));
             if(a.blackhat && a.killTimer<=0) {
                 Actor victim=null; float dist=38;
-                foreach(var other in actors) if(other!=a && other.alive && !other.blackhat && other.sala==a.sala && Vector2.Distance(a.pos,other.pos)<dist) { victim=other; dist=Vector2.Distance(a.pos,other.pos); }
+                foreach(var other in actors) if(other!=a && other.alive && !other.blackhat && Vector2.Distance(a.pos,other.pos)<dist) { victim=other; dist=Vector2.Distance(a.pos,other.pos); }
                 if(victim!=null) { Eliminate(victim,a); a.killTimer=28; }
             }
         }
     }
     void Eliminate(Actor victim, Actor attacker) {
-        ReproducirSonido(4); ActivarEfecto(0,victim.node); victim.posicionCuerpo=victim.pos; victim.salaCuerpo=victim.sala; victim.alive=false; nodes[victim.node].down=true;
-        int culpable=attacker==player && spoofTime>0 && identidadSuplantada>=0 ? identidadSuplantada : actors.IndexOf(attacker);
-        foreach(var testigo in actors) if(testigo!=victim && testigo!=attacker && testigo.alive && testigo.sala==victim.sala && Vector2.Distance(testigo.pos,victim.pos)<180) testigo.sospechoso=culpable;
+        ReproducirSonido(4); victim.posicionCuerpo=victim.pos; victim.alive=false; nodes[victim.node].down=true;
+        int culpable=actors.IndexOf(attacker);
+        foreach(var testigo in actors) if(testigo!=victim && testigo!=attacker && testigo.alive && Vector2.Distance(testigo.pos,victim.pos)<180) testigo.sospechoso=culpable;
         Notify(nodes[victim.node].name+" está OFFLINE.",6);
     }
     void KillNearest() {
         if(killCooldown>0) { Notify("Exploit disponible en "+Mathf.CeilToInt(killCooldown)+" s."); return; }
         Actor target=null; float dist=55;
-        foreach(var a in actors) if(a!=player && a.alive && !a.blackhat && a.sala==player.sala && Vector2.Distance(a.pos,player.pos)<dist) { target=a; dist=Vector2.Distance(a.pos,player.pos); }
+        foreach(var a in actors) if(a!=player && a.alive && !a.blackhat && Vector2.Distance(a.pos,player.pos)<dist) { target=a; dist=Vector2.Distance(a.pos,player.pos); }
         if(target==null) { Notify("No hay ningún analista cerca."); return; }
         Eliminate(target,player); killCooldown=28;
     }
     void Sabotage() {
         if(sabotageCooldown>0) { Notify("Sabotaje disponible en "+Mathf.CeilToInt(sabotageCooldown)+" s."); return; }
-        int nodo=NodoDeSala(player.sala);
-        if(nodo<0) { Notify("Esta sala no tiene un nodo para sabotear."); return; }
-        if(nodes[nodo].down) { Notify("El nodo de esta sala ya está caído."); return; }
-        ReproducirSonido(6); ActivarEfecto(0,nodo); nodes[nodo].down=true; sabotageCooldown=35; Notify("Malware inyectado: "+nodes[nodo].name+" OFFLINE.");
+        int nearest=-1; float dist=float.MaxValue;
+        for(int i=0;i<nodes.Count;i++) { float d=Vector2.Distance(player.pos,nodes[i].pos); if(d<dist && !nodes[i].down) { nearest=i; dist=d; } }
+        if(nearest<0) { Notify("Todos los nodos ya están caídos."); return; }
+        ReproducirSonido(6); nodes[nearest].down=true; sabotageCooldown=35;
+        Notify("Malware inyectado: "+nodes[nearest].name+" OFFLINE.");
     }
     void Report() {
-        foreach(var a in actors) if(!a.alive && Vector2.Distance(player.pos,a.pos)<75) { BeginMeeting("INCIDENTE REPORTADO"); return; }
+        foreach(var a in actors) if(!a.alive && !a.expulsado && !a.reportado && Vector2.Distance(player.pos,a.posicionCuerpo)<75) { a.reportado=true; BeginMeeting("INCIDENTE REPORTADO"); return; }
         if(Vector2.Distance(player.pos,MeetingPoint)<75) { BeginMeeting("COMITÉ DE CRISIS"); return; }
         Notify("Acércate a un cuerpo o a la mesa central para reportar.");
     }
-    void BeginMeeting(string heading) { selectorSalas=false; ReproducirSonido(9); phase=Phase.Meeting; meetingTime=25; meetingVote=-1; message=heading; }
+    void BeginMeeting(string heading) { ReproducirSonido(9); phase=Phase.Meeting; meetingTime=25; meetingVote=-1; message=heading; }
     void ResolveMeeting() {
         if(phase!=Phase.Meeting) return;
         int[] votes=new int[actors.Count]; int abstenciones=0;
@@ -212,7 +209,7 @@ public partial class BreachGame : MonoBehaviour
         if(ganador==1) Finish(false,bad==0 ? "Todos los Black Hats fueron expulsados." : "Auditoría de seguridad completada.");
         else if(ganador==2) Finish(true,"Los Black Hats alcanzaron la paridad.");
     }
-    void Finish(bool blackhatWin,string reason) { if(phase==Phase.End)return; selectorSalas=false; if (panic>=40) ReproducirSonido(3); won=blackhatWin==playerBlackhat; result=(blackhatWin?"VICTORIA BLACK HAT":"VICTORIA SOC")+"\n"+reason; phase=Phase.End; }
+    void Finish(bool blackhatWin,string reason) { if(phase==Phase.End)return; if (panic>=40) ReproducirSonido(3); won=blackhatWin==playerBlackhat; result=(blackhatWin?"VICTORIA BLACK HAT":"VICTORIA SOC")+"\n"+reason; phase=Phase.End; }
     void DrawRect(Rect r, Color c) { Color old=GUI.color; GUI.color=c; GUI.DrawTexture(r,pixel); GUI.color=old; }
     void Text(Rect r,string s,GUIStyle style=null) { GUI.Label(r,s,style??label); }
     void OnGUI() {
