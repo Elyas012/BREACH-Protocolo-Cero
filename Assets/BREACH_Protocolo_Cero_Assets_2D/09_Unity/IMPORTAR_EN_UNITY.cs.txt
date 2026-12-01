@@ -1,0 +1,5 @@
+// BREACH: guía básica para usar los sprites en Unity. No es código de red ni un controlador completo.
+// Configura estos assets como Sprite (2D and UI), multiple, Slice Grid by Cell Size 128x128.
+// Las filas son: abajo, izquierda, derecha, arriba. Cada fila contiene 4 fotogramas.
+// Recomiendo 8 FPS para walk, y PPU = 128 para personajes / 64 para tiles.
+// Crea los Animator Clips por dirección o un Blend Tree 2D Simple Directional.

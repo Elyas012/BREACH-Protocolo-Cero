@@ -1,0 +1,29 @@
+{
+  "tilePixels": 64,
+  "tileNames": [
+    "floor_neutral",
+    "floor_corridor",
+    "floor_iam",
+    "floor_database",
+    "floor_energy",
+    "floor_monitoring",
+    "floor_operations",
+    "floor_firewall",
+    "floor_vent",
+    "floor_hazard",
+    "floor_warning",
+    "floor_power",
+    "floor_broken",
+    "wall_horizontal",
+    "wall_vertical",
+    "wall_corner",
+    "door_closed",
+    "door_open",
+    "door_locked",
+    "window_horizontal",
+    "glass_partition",
+    "security_field"
+  ],
+  "pixelPerUnitSuggested": 64,
+  "sheetOrder": "row_major"
+}

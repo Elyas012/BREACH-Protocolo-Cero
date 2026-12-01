@@ -103,18 +103,30 @@ Actualmente se puede probar una partida **local contra cinco bots**. Incluye un 
 ### Ejecutar
 
 1. Abre el proyecto con **Unity 6000.6.4f1**.
-2. Abre `Assets/Scenes/SampleScene.unity` y pulsa **Play**. El prototipo se inicializa automáticamente.
-3. Elige jugar como analista o Black Hat.
+2. Abre `Assets/Scenes/SampleScene.unity` y pulsa **Play**. La escena contiene el controlador y una vista de Operaciones con sus puntos de interacción; el menú aparece al iniciar la partida.
+3. Introduce un nombre de operador en la pantalla de acceso local. En la sala, elige si quieres jugar como Black Hat y pulsa **Iniciar partida**. Revisa tu rol y comienza las operaciones.
 
 ### Controles del prototipo
 
 | Acción | Control |
 | --- | --- |
 | Moverse | WASD o flechas |
-| Interactuar con una consola | E |
+| Interactuar con una consola o cambiar de sala desde la puerta | E |
 | Reportar un cuerpo o convocar reunión cerca de la mesa | R |
 | Eliminar a un analista cercano, como Black Hat | Q |
-| Sabotear el nodo activo más cercano, como Black Hat | F |
-| Activar spoofing, como Black Hat | X |
+| Sabotear el nodo de la sala actual, como Black Hat | F |
+| Copiar temporalmente la identidad del último operador cercano, como Black Hat | X |
+
+Las escenas de las habitaciones están en `Assets/Scenes/Modulos`. Inicia desde `SampleScene`, comienza la partida en Operaciones y acércate a la puerta inferior para elegir otra sala. Los operadores, cuerpos, reportes y eliminaciones se limitan a la sala actual; los nodos y la partida mantienen su estado al cambiar de escena. Los bots pueden presenciar eliminaciones y reportar cuerpos. La privacidad es una mecánica del prototipo local: todavía no hay multijugador ni aislamiento de red.
 
 Los analistas ganan al completar **12 tareas** o expulsar al Black Hat. El Black Hat gana al alcanzar la paridad o mantener **tres nodos caídos durante 40 segundos**. Para reparar un nodo, mantén pulsado el botón de reinicio durante 12 segundos.
+
+### Verificar las reglas
+
+Con el SDK de .NET 10 instalado, ejecuta `dotnet run --project Tests/Reglas/Reglas.csproj`. Las pruebas comprueban la selección de auditorías, la acumulación de Kernel Panic, las condiciones de victoria y el recuento de votos; no sustituyen una partida de prueba dentro de Unity.
+
+### Animaciones y Animator
+
+Al importar el proyecto, Unity prepara clips y controladores editables para los seis personajes en `Assets/Animaciones/Breach` y sus prefabs en `Assets/Resources/PersonajesAnimados`. Cada controlador contiene reposo, caminar en cuatro direcciones, interacción y fantasma. Los personajes de la partida usan esos Animator cuando están disponibles.
+
+Si los sprites aún se estaban importando, ejecuta **BREACH > Preparar animaciones de personajes** en el menú de Unity. La preparación no sobrescribe los clips, controladores o prefabs existentes. Los assets generados deben agregarse a Git si se desea compartirlos.

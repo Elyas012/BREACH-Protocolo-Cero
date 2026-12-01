@@ -1,0 +1,17 @@
+{
+  "bg": "#081322",
+  "floor": "#14273b",
+  "floor2": "#1a3047",
+  "wall": "#344c63",
+  "wall2": "#172a3c",
+  "black": "#070d15",
+  "white": "#effbff",
+  "muted": "#92abc1",
+  "cyan": "#29d5fa",
+  "green": "#55eeb2",
+  "red": "#ff4468",
+  "yellow": "#ffd35e",
+  "purple": "#ba80fa",
+  "blue": "#498dff",
+  "orange": "#ff9d4a"
+}
