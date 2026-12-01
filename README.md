@@ -1,4 +1,4 @@
-﻿# BREACH: Protocolo Cero
+# BREACH: Protocolo Cero
 
 **BREACH: Protocolo Cero** es un proyecto de juego multijugador asimétrico que combina deducción social, sabotaje y simulación de ciberseguridad. En un centro de datos, los analistas de un SOC intentan mantener en funcionamiento la infraestructura y completar una auditoría, mientras uno o dos **Black Hats** se infiltran, sabotean los servicios y eliminan jugadores.
 
@@ -87,9 +87,18 @@ Estas medidas son **objetivos de arquitectura**, no características de segurida
 
 ## Estado del prototipo
 
-Actualmente se puede probar una partida **local contra cinco bots**. Incluye un mapa generado por código, cuatro nodos, selección de rol, preguntas de seguridad, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. Los gráficos y el comportamiento de los bots son provisionales.
+Actualmente se puede probar una partida **local contra cinco bots**. Incluye un centro de datos 3D generado por código con cámara cenital inclinada, cuatro salas conectadas con una estación por nodo, selección de rol, seis minijuegos de seguridad repartidos en doce tareas, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. Los modelos y el comportamiento de los bots son provisionales. El movimiento sigue en el plano del suelo. Las consolas, los equipos y la mesa de crisis bloquean el paso.
 
-**Todavía no incluye:** multijugador en red, chat, backend, registro, autenticación real ni todos los efectos y minijuegos planteados en el diseño.
+**Todavía no incluye:** multijugador en red, chat, backend, registro, autenticación real ni todos los efectos de nodos planteados en el diseño.
+
+### Minijuegos por estación
+
+| Estación | Minijuegos |
+| --- | --- |
+| Base de datos | Arrastrar parámetros SQL y comparar huellas de referencia y copia. |
+| Firewall | Bloquear paquetes anómalos y conectar certificados simulados con sus huellas registradas. |
+| Autenticación | Completar el acceso con una clave de práctica y un token temporal, y emparejar certificados de prueba. |
+| Energía y red | Revisar el registro de monitoreo, bloquear el origen simulado y verificar la huella de una copia. |
 
 ### Ejecutar
 
