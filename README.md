@@ -87,9 +87,18 @@ Estas medidas son **objetivos de arquitectura**, no características de segurida
 
 ## Estado del prototipo
 
-Actualmente se puede probar una partida **local contra cinco bots**, con pantallas de acceso de demostración, sala de espera, asignación de rol, partida, auditorías, reunión y resultado inspiradas en el documento de referencia. Incluye habitaciones independientes, cuatro nodos, selección de rol, preguntas de seguridad, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. La partida utiliza seis escenas independientes con fondos de habitación, personajes animados, paneles, iconos y sonidos del paquete de assets. Los fondos, puertas y puntos de consola son prefabs visibles en las escenas; el HUD y los minijuegos aún usan interfaz dibujada por código. El comportamiento de los bots y algunas interacciones son provisionales; las colisiones del mapa no están implementadas.
+Actualmente se puede probar una partida **local contra cinco bots**. Incluye un centro de datos 3D generado por código con cámara cenital inclinada, cuatro salas conectadas con una estación por nodo, selección de rol, seis minijuegos de seguridad repartidos en doce tareas, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. Los modelos y el comportamiento de los bots son provisionales. El movimiento sigue en el plano del suelo. Las consolas, los equipos y la mesa de crisis bloquean el paso.
 
-**Todavía no incluye:** multijugador en red, chat, backend, registro, autenticación real ni todos los efectos y minijuegos planteados en el diseño.
+**Todavía no incluye:** multijugador en red, chat, backend, registro, autenticación real ni todos los efectos de nodos planteados en el diseño.
+
+### Minijuegos por estación
+
+| Estación | Minijuegos |
+| --- | --- |
+| Base de datos | Arrastrar parámetros SQL y comparar huellas de referencia y copia. |
+| Firewall | Bloquear paquetes anómalos y conectar certificados simulados con sus huellas registradas. |
+| Autenticación | Completar el acceso con una clave de práctica y un token temporal, y emparejar certificados de prueba. |
+| Energía y red | Revisar el registro de monitoreo, bloquear el origen simulado y verificar la huella de una copia. |
 
 ### Ejecutar
 
