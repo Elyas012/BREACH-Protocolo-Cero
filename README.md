@@ -4,7 +4,7 @@
 
 La idea central es **«si te mata, se cae el servidor»**: cada analista está vinculado a un nodo vital. Cuando es eliminado, su servicio queda fuera de línea y altera el entorno para todos. Los supervivientes deben decidir entre reparar la infraestructura, completar sus tareas y descubrir al infiltrado antes de que el sistema colapse.
 
-> **Estado actual:** existe un prototipo local con bots. El multijugador, las cuentas y varias mecánicas descritas a continuación son objetivos del proyecto, no funciones ya implementadas. Consulta [Estado del prototipo](#estado-del-prototipo) para conocer lo que se puede probar hoy.
+> **Estado actual:** existe un prototipo local con bots. El prototipo incluye cuentas de práctica mediante un servidor HTTPS. El multijugador y varias mecánicas descritas a continuación siguen en la hoja de ruta. Consulta [Estado del prototipo](#estado-del-prototipo) para conocer lo que se puede probar hoy.
 
 ## Propuesta de valor
 
@@ -87,9 +87,9 @@ Estas medidas son **objetivos de arquitectura**, no características de segurida
 
 ## Estado del prototipo
 
-Actualmente se puede probar una partida **local contra cinco bots**. Incluye un centro de datos 3D generado por código con cámara cenital inclinada, cuatro salas conectadas con una estación por nodo, selección de rol, seis minijuegos de seguridad repartidos en doce tareas, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. Los modelos y el comportamiento de los bots son provisionales. El movimiento sigue en el plano del suelo. Las consolas, los equipos y la mesa de crisis bloquean el paso.
+Actualmente se puede probar una partida **local contra cinco bots**. Incluye un centro de datos 3D generado por código con juego en primera persona y vista cenital en el acceso, cuatro salas conectadas con una estación por nodo, selección de rol, seis minijuegos de seguridad repartidos en doce tareas, sabotaje, eliminación, reparación, votaciones y condiciones de victoria. Los modelos y el comportamiento de los bots son provisionales. El movimiento sigue en el plano del suelo. Las consolas, los equipos y la mesa de crisis bloquean el paso.
 
-**Todavía no incluye:** multijugador en red, chat, backend, registro, autenticación real ni todos los efectos de nodos planteados en el diseño.
+**Todavía no incluye:** multijugador en red, chat ni todos los efectos de nodos planteados en el diseño. El registro y el TOTP funcionan con el servidor local de autenticación.
 
 ### Minijuegos por estación
 
@@ -104,13 +104,15 @@ Actualmente se puede probar una partida **local contra cinco bots**. Incluye un 
 
 1. Abre el proyecto con **Unity 6000.6.4f1**.
 2. Abre `Assets/Scenes/SampleScene.unity` y pulsa **Play**. El prototipo se inicializa automáticamente.
-3. Elige jugar como analista o Black Hat.
+3. Pulsa **JUGAR** y **ABRIR ACCESO SEGURO**. Completa el acceso y el TOTP en tu navegador y vuelve a Unity. Consulta [la guía del servidor de autenticación](Server/Breach.Auth/README.md).
 
 ### Controles del prototipo
 
 | Acción | Control |
 | --- | --- |
 | Moverse | WASD o flechas |
+| Mirar | Ratón |
+| Liberar o recuperar el cursor | Esc o clic en la vista de juego |
 | Interactuar con una consola | E |
 | Reportar un cuerpo o convocar reunión cerca de la mesa | R |
 | Eliminar a un analista cercano, como Black Hat | Q |

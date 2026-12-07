@@ -20,17 +20,35 @@ public partial class BreachGame : MonoBehaviour
     float panic, messageTime, meetingTime, killCooldown, sabotageCooldown, spoofTime;
     string message = "", result = "";
     bool playerBlackhat, won, stylesReady;
-    readonly string[] names = { "TÚ", "NOVA", "CIPHER", "PIXEL", "BYTE", "ECHO" };
-    readonly Color[] colors = { new Color(.2f,.87f,.9f), new Color(.96f,.53f,.35f), new Color(.66f,.48f,.95f), new Color(.92f,.77f,.31f), new Color(.35f,.84f,.55f), new Color(.94f,.49f,.67f) };
+    UIManager preGame;
+    int operatorColor;
+    string operatorName = "TÚ";
     static readonly Color background = new Color(.025f,.045f,.075f), panel = new Color(.055f,.095f,.14f), line = new Color(.16f,.27f,.32f), white = new Color(.84f,.94f,.94f), cyan = new Color(.2f,.9f,.87f), red = new Color(1f,.36f,.35f), amber = new Color(1f,.72f,.3f);
-    const float MapW = 1000, MapH = 620;
+    const float MapW = 1120, MapH = 680;
     Vector2 scroll;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot() { if (FindAnyObjectByType<BreachGame>() == null) new GameObject("BREACH Game").AddComponent<BreachGame>(); }
-    void Awake() { Application.targetFrameRate = 60; pixel = new Texture2D(1,1); pixel.SetPixel(0,0,Color.white); pixel.Apply(); CreateWorld(); }
+    void Awake()
+    {
+        Application.targetFrameRate = 60;
+        pixel = new Texture2D(1, 1);
+        pixel.SetPixel(0, 0, Color.white);
+        pixel.Apply();
+        CreateWorld();
+        preGame = gameObject.AddComponent<UIManager>();
+        preGame.Initialize(StartPreparedRound);
+    }
+
+    void StartPreparedRound(string alias, int colorIndex, bool blackHat)
+    {
+        operatorName = alias;
+        operatorColor = colorIndex;
+        StartGame(blackHat);
+    }
     void OnDestroy()
     {
+        ReleaseLook();
         if (pixel != null) Destroy(pixel);
         if (worldMaterial != null) Destroy(worldMaterial);
         if (perimeterGlass != null) Destroy(perimeterGlass);
@@ -38,7 +56,7 @@ public partial class BreachGame : MonoBehaviour
     }
     void SetupStyles() {
         if (stylesReady) return;
-        label = new GUIStyle(GUI.skin.label) { fontSize = 15, richText = true, normal = { textColor = white }, wordWrap = true };
+        label = new GUIStyle(GUI.skin.label) { font = Resources.Load<Font>("Breach/PixelifySans"), fontSize = 15, richText = true, normal = { textColor = white }, wordWrap = true };
         small = new GUIStyle(label) { fontSize = 12 }; title = new GUIStyle(label) { fontSize = 30, fontStyle = FontStyle.Bold };
         center = new GUIStyle(label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
         muted = new GUIStyle(small) { fontSize = 14, normal = { textColor = new Color(.60f, .72f, .81f) } };
@@ -49,15 +67,33 @@ public partial class BreachGame : MonoBehaviour
     void StartGame(bool blackhat) {
         playerBlackhat = blackhat; actors.Clear(); nodes.Clear(); tasksDone = 0; panic = 0; killCooldown = 0; sabotageCooldown = 0; spoofTime = 0; lastKiller = -1;
         CreateNodes();
-        for(int i=0;i<6;i++) actors.Add(new Actor { name=names[i], color=colors[i], pos=new Vector2(415+(i%3)*85, 255+(i/3)*110), node=i%4, killTimer=18+i*2 });
+        for (int i = 0; i <= UIManager.BotNames.Length; i++)
+        {
+            int colorIndex = i == 0 ? operatorColor : preGame.BotColor(i - 1);
+            actors.Add(new Actor
+            {
+                name = i == 0 ? operatorName : UIManager.BotNames[i - 1],
+                color = UIManager.Palette[colorIndex],
+                pos = MeetingPoint + new Vector2(-85 + (i % 3) * 85, -55 + (i / 3) * 110),
+                node = i % 4,
+                killTimer = 18 + i * 2
+            });
+        }
         player=actors[0]; player.blackhat=blackhat;
+        lookYaw = 77f; lookPitch = 8f; lookReleased = false;
         if (!blackhat) actors[rng.Next(1,actors.Count)].blackhat=true;
         CreateRoundModels(); phase=Phase.Playing; Notify(blackhat ? "ERES BLACK HAT: sabotea y elimina sin levantar sospechas." : "ERES ANALISTA SOC: completa tareas y encuentra al infiltrado.", 6);
     }
     void Notify(string text, float seconds=4) { message=text; messageTime=seconds; }
     bool Press(Key key) { return Keyboard.current != null && Keyboard.current[key].wasPressedThisFrame; }
     bool Held(Key key) { return Keyboard.current != null && Keyboard.current[key].isPressed; }
+    void OnApplicationFocus(bool focused)
+    {
+        if (!focused && phase == Phase.Playing) lookReleased = true;
+    }
+
     void Update() {
+        UpdateFirstPersonInput();
         float dt=Mathf.Min(Time.deltaTime,.05f); messageTime-=dt;
         if (phase==Phase.Meeting) { meetingTime-=dt; if(meetingTime<=0) ResolveMeeting(); return; }
         if (phase == Phase.Task)
@@ -73,10 +109,10 @@ public partial class BreachGame : MonoBehaviour
             }
             return;
         }
-        if (phase!=Phase.Playing) return;
+        if (phase!=Phase.Playing || lookReleased) return;
         killCooldown=Mathf.Max(0,killCooldown-dt); sabotageCooldown=Mathf.Max(0,sabotageCooldown-dt); spoofTime=Mathf.Max(0,spoofTime-dt);
         Vector2 input=new Vector2((Held(Key.D)||Held(Key.RightArrow)?1:0)-(Held(Key.A)||Held(Key.LeftArrow)?1:0),(Held(Key.S)||Held(Key.DownArrow)?1:0)-(Held(Key.W)||Held(Key.UpArrow)?1:0));
-        player.pos=MoveOnMap(player.pos, input.normalized * 145 * dt);
+        player.pos=MoveOnMap(player.pos, CameraRelativeMovement(input) * 145 * dt);
         if (Press(Key.E))
         {
             Interact();
@@ -98,10 +134,10 @@ public partial class BreachGame : MonoBehaviour
         for(int i=0;i<nodes.Count;i++) { float d=Vector2.Distance(player.pos,nodes[i].pos); if(d<distance){distance=d;nearest=i;} }
         if(nearest<0) { Notify("Acércate a una consola y pulsa E."); return; }
         var n=nodes[nearest]; selectedNode=nearest;
-        if(n.down) { if(!player.alive) { Notify("Un proceso zombi no puede reparar nodos."); return; } if(playerBlackhat) { Notify("Los Black Hats no pueden reparar nodos."); return; } n.repair=0; lastRepairFrame=-1; phase=Phase.Task; return; }
+        if(n.down) { if(!player.alive) { Notify("Un proceso zombi no puede reparar nodos."); return; } if(playerBlackhat) { Notify("Los Black Hats no pueden reparar nodos."); return; } n.repair=0; lastRepairFrame=-1; phase=Phase.Task; ReleaseLook(); return; }
         if(playerBlackhat) { Notify("Estás fingiendo trabajar en la consola."); return; }
         if(n.tasks>=3) { Notify("Auditoría de esta consola completada."); return; }
-        StartMinigame(n.tasks); phase=Phase.Task;
+        StartMinigame(n.tasks); phase=Phase.Task; ReleaseLook();
     }
     void UpdateBots(float dt) {
         for(int i=1;i<actors.Count;i++) {
@@ -172,7 +208,7 @@ public partial class BreachGame : MonoBehaviour
         if(Vector2.Distance(player.pos,MeetingPoint)<75) { BeginMeeting("COMITÉ DE CRISIS"); return; }
         Notify("Acércate a un cuerpo o a la mesa central para reportar.");
     }
-    void BeginMeeting(string heading) { phase=Phase.Meeting; meetingTime=25; meetingVote=-1; message=heading; }
+    void BeginMeeting(string heading) { phase=Phase.Meeting; ReleaseLook(); meetingTime=25; meetingVote=-1; message=heading; }
     void ResolveMeeting() {
         if(phase!=Phase.Meeting) return;
         int[] votes=new int[actors.Count];
@@ -195,31 +231,16 @@ public partial class BreachGame : MonoBehaviour
         else if(bad>=good) Finish(true,"Los Black Hats alcanzaron la paridad.");
         else if(tasksDone>=12) Finish(false,"Auditoría de seguridad completada.");
     }
-    void Finish(bool blackhatWin,string reason) { if(phase==Phase.End)return; won=blackhatWin==playerBlackhat; result=(blackhatWin?"VICTORIA BLACK HAT":"VICTORIA SOC")+"\n"+reason; phase=Phase.End; }
+    void Finish(bool blackhatWin,string reason) { if(phase==Phase.End)return; won=blackhatWin==playerBlackhat; ReleaseLook(); result=(blackhatWin?"VICTORIA BLACK HAT":"VICTORIA SOC")+"\n"+reason; phase=Phase.End; }
     void DrawRect(Rect r, Color c) { Color old=GUI.color; GUI.color=c; GUI.DrawTexture(r,pixel); GUI.color=old; }
     void Text(Rect r,string s,GUIStyle style=null) { GUI.Label(r,s,style??label); }
     void OnGUI() {
+        if (phase == Phase.Menu) return;
         SetupStyles(); float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f); if(scale<=0)return;
         Matrix4x4 old=GUI.matrix; GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1280*scale)/2,(Screen.height-720*scale)/2,0),Quaternion.identity,new Vector3(scale,scale,1));
-        if (phase == Phase.Menu || phase == Phase.End) DrawRect(new Rect(0,0,1280,720),background);
-        if(phase==Phase.Menu) DrawMenu(); else if(phase==Phase.End) DrawEnd(); else { DrawGame(); if(phase==Phase.Task) DrawTask(); if(phase==Phase.Meeting) DrawMeeting(); }
+        if (phase == Phase.End) DrawRect(new Rect(0,0,1280,720),background);
+        if(phase==Phase.End) DrawEnd(); else { DrawGame(); if(phase==Phase.Task) DrawTask(); if(phase==Phase.Meeting) DrawMeeting(); }
         GUI.matrix=old;
-    }
-    void DrawMenu() {
-        DrawRect(new Rect(75,80,7,500),cyan); Text(new Rect(110,100,900,55),"BREACH  /  PROTOCOLO CERO",title);
-        Text(new Rect(112,160,720,70),"DEDUCCIÓN SOCIAL  ·  CIBERSEGURIDAD  ·  SUPERVIVENCIA",label);
-        Text(new Rect(112,225,650,95),"Una infraestructura crítica. Un infiltrado. Cada baja puede derribar un servicio y acercar al sistema al colapso.",label);
-        Text(new Rect(112,332,650,65),"Elige tu rol para una partida local contra bots:",label);
-        if(Btn(new Rect(112,395,260,58),"JUGAR COMO ANALISTA")) StartGame(false);
-        if(Btn(new Rect(390,395,260,58),"JUGAR COMO BLACK HAT", red)) StartGame(true);
-        Text(new Rect(112,510,850,80),"WASD / flechas: mover   •   E: interactuar   •   R: reportar o reunión\nBlack Hat: Q eliminar  ·  F sabotear  ·  X suplantar",small);
-        NeonFrame(new Rect(855,110,300,430), cyan, false); Text(new Rect(885,145,230,50),"ESTADO DEL SISTEMA",center);
-        for (int i = 0; i < Stations.Length; i++)
-        {
-            DrawRect(new Rect(885, 220 + i * 58, 18, 18), Stations[i].accent);
-            Text(new Rect(920, 216 + i * 58, 210, 30), Stations[i].name, small);
-        }
-        Text(new Rect(885,470,240,40),"PARTIDA LOCAL / 6 AGENTES",small);
     }
     void DrawGame() {
         DrawRect(new Rect(0, 0, 1280, 62), panel);
@@ -245,7 +266,7 @@ public partial class BreachGame : MonoBehaviour
             Text(new Rect(1048, y + 22, 197, 18), node.down ? "FUERA DE SERVICIO" : "EN LÍNEA  ·  " + node.tasks + "/3", small);
             ProgressBar(new Rect(1052, y + 44, 182, 3), node.tasks / 3f, status);
         }
-        Text(new Rect(1040,425,210,100),"E  INTERACTUAR\nR  REPORTAR / REUNIÓN\n"+(playerBlackhat?"Q  EXPLOIT\nF  MALWARE\nX  SPOOFING":"WASD  MOVER"),small);
+        Text(new Rect(1040,425,210,100),"E  INTERACTUAR\nR  REPORTAR / REUNIÓN\n"+(playerBlackhat?"Q  EXPLOIT\nF  MALWARE\nX  SPOOFING":"WASD  MOVER\nRATÓN  MIRAR\nESC  LIBERAR CURSOR"),small);
         if(playerBlackhat) Text(new Rect(1040,540,210,65),"EXPLOIT: "+Mathf.CeilToInt(killCooldown)+"s\nMALWARE: "+Mathf.CeilToInt(sabotageCooldown)+"s",small);
         if(panic>0) Text(new Rect(1040,620,210,50),"KERNEL PANIC\n"+Mathf.CeilToInt(40-panic)+" segundos",label);
         if(messageTime>0) { DrawRect(new Rect(220,636,600,50),new Color(.02f,.04f,.06f,.94f)); Text(new Rect(235,642,570,40),message,center); }
@@ -260,7 +281,11 @@ public partial class BreachGame : MonoBehaviour
     void DrawEnd() {
         NeonFrame(new Rect(210,125,860,450), won ? cyan : red); Text(new Rect(260,175,760,90),won?"MISIÓN CUMPLIDA":"MISIÓN FALLIDA",title);
         Text(new Rect(260,265,740,100),result,label); Text(new Rect(260,370,740,50),"Auditoría completada: "+tasksDone+" / 12 tareas",label);
-        if(Btn(new Rect(260,465,270,55),"VOLVER AL MENÚ")) phase=Phase.Menu;
+        if (Btn(new Rect(260,465,270,55), "VOLVER AL LOBBY"))
+        {
+            phase = Phase.Menu;
+            preGame.ShowLobbyScreen();
+        }
     }
 }
 
