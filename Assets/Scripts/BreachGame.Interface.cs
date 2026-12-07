@@ -68,6 +68,7 @@ public partial class BreachGame
         Text(new Rect(277, 159, 727, 49), "Reinicio de emergencia", title);
         Text(new Rect(280, 218, 715, 55), "Mantén pulsado el botón para restaurar el servicio.", label);
 
+        Text(new Rect(280, 568, 502, 51), "Restaurar un nodo permite que el equipo vuelva a usar el servicio.", muted);
         var hold = new Rect(280, 300, 720, 65);
         NeonFrame(hold, accent, false);
         Text(hold, "MANTENER PARA REINICIAR", center);

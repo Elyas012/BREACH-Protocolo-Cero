@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "BREACH · Enlace de autenticación",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "authOrigin",
+      "value": "https://localhost:7443"
+    }
+  ],
+  "item": [
+    {
+      "name": "Abrir enlace",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{authOrigin}}/device/start",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El servidor entrega una prueba privada y un código de enlace\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const flow = pm.response.json();",
+              "  pm.expect(flow.flow).to.match(/^[\\w-]{32}$/);",
+              "  pm.expect(flow.proof).to.match(/^[\\w-]{43}$/);",
+              "  pm.expect(flow.pin).to.match(/^\\d{6}$/);",
+              "  pm.variables.set('flow', flow.flow);",
+              "  pm.variables.set('deviceProof', flow.proof);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar antes del TOTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{authOrigin}}/device/poll",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"flow\":\"{{flow}}\",\"proof\":\"{{deviceProof}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El flujo sin verificar no entrega una identidad\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.deep.equal({ready:false, alias:null});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar con prueba incorrecta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{authOrigin}}/device/poll",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"flow\":\"{{flow}}\",\"proof\":\"0000000000000000000000000000000000000000000\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El identificador público es insuficiente\", function () {",
+              "  pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

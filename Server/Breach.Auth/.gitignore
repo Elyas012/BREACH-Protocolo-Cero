@@ -1,0 +1,5 @@
+!Breach.Auth.csproj
+bin/
+obj/
+data/
+__pycache__/

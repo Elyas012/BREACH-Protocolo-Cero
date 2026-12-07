@@ -18,6 +18,15 @@ public partial class BreachGame
         "Blindaje SQL", "Escudo de paquetes", "Emparejamiento TLS",
         "Caza de intrusos", "Verificación SHA-256", "Autenticación 2FA"
     };
+    static readonly string[] SecurityLessons =
+    {
+        "Separar los datos de las instrucciones evita que una entrada cambie la consulta.",
+        "Filtrar el tráfico dañino mantiene el servicio disponible para las personas.",
+        "Comprobar la huella ayuda a confirmar con qué servicio estás hablando.",
+        "Los registros ayudan a detectar intentos sospechosos antes de que causen daño.",
+        "Si cambia la huella, la copia puede estar dañada o haber sido alterada.",
+        "El segundo factor protege la cuenta incluso si alguien descubre la clave."
+    };
     static readonly string[] MatchCodes = { "7A:2F", "D4:91", "C8:35" };
     static readonly Color[] WireColors =
     {
@@ -139,6 +148,7 @@ public partial class BreachGame
             case Minigame.Hash: DrawHash(station); break;
             case Minigame.TwoFactor: DrawTwoFactor(station); break;
         }
+        Text(new Rect(280, 568, 502, 51), SecurityLessons[(int)activeMinigame], muted);
         if (!string.IsNullOrEmpty(gameFeedback))
             Text(new Rect(280, 531, 710, 32), gameFeedback, muted);
     }
