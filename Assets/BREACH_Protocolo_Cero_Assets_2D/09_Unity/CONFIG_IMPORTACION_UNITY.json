@@ -1,0 +1,18 @@
+{
+  "spritesPPU": 128,
+  "tilesPPU": 64,
+  "importType": "Sprite (2D and UI)",
+  "spritesheetMode": "Multiple",
+  "filterMode": "Bilinear (arte vector 2D suavizado; Point si prefieres look pixelado)",
+  "compression": "None para UI; Normal para prototipo",
+  "walkDirectionsRows": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "walkFramesColumns": 4,
+  "fpsSuggested": 8,
+  "alphaIsTransparency": true,
+  "colorSpace": "sRGB"
+}

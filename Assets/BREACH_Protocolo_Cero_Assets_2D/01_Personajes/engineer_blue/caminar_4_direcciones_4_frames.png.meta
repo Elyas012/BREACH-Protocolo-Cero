@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: abbbed50c19ec3841bb678bd74b95a79
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5267710554617052415
+    second: caminar_4_direcciones_4_frames_0
+  - first:
+      213: -8976922358868838645
+    second: caminar_4_direcciones_4_frames_1
+  - first:
+      213: -230993971140979564
+    second: caminar_4_direcciones_4_frames_2
+  - first:
+      213: 6146138984152022992
+    second: caminar_4_direcciones_4_frames_3
+  - first:
+      213: 6477351421246513353
+    second: caminar_4_direcciones_4_frames_4
+  - first:
+      213: -2196994274571606258
+    second: caminar_4_direcciones_4_frames_5
+  - first:
+      213: -1588767792017420153
+    second: caminar_4_direcciones_4_frames_6
+  - first:
+      213: -102975377959770841
+    second: caminar_4_direcciones_4_frames_7
+  - first:
+      213: -6807641502806008951
+    second: caminar_4_direcciones_4_frames_8
+  - first:
+      213: 769090543862336220
+    second: caminar_4_direcciones_4_frames_9
+  - first:
+      213: -4642790380860543569
+    second: caminar_4_direcciones_4_frames_10
+  - first:
+      213: -5601535432879306748
+    second: caminar_4_direcciones_4_frames_11
+  - first:
+      213: 1818957885963033028
+    second: caminar_4_direcciones_4_frames_12
+  - first:
+      213: -3795230210897832991
+    second: caminar_4_direcciones_4_frames_13
+  - first:
+      213: 6374646766405443868
+    second: caminar_4_direcciones_4_frames_14
+  - first:
+      213: -6033606246105340294
+    second: caminar_4_direcciones_4_frames_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 384
+        width: 90
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffc768307daaa1940800000000000000
+      internalID: 5267710554617052415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_1
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 386
+        width: 90
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b077c572da09b6380800000000000000
+      internalID: -8976922358868838645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_2
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 384
+        width: 90
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49492e405385bccf0800000000000000
+      internalID: -230993971140979564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_3
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 390
+        width: 90
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dfbf8aa7d87b4550800000000000000
+      internalID: 6146138984152022992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_4
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 256
+        width: 90
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c025c49ccc24e950800000000000000
+      internalID: 6477351421246513353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_5
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 258
+        width: 90
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e07a792f855b281e0800000000000000
+      internalID: -2196994274571606258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_6
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 256
+        width: 90
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 780583e5c1093f9e0800000000000000
+      internalID: -1588767792017420153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_7
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 262
+        width: 90
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725a8187078229ef0800000000000000
+      internalID: -102975377959770841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_8
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 128
+        width: 90
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b9a032f166681a0800000000000000
+      internalID: -6807641502806008951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_9
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 130
+        width: 90
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdac60b56cb5caa00800000000000000
+      internalID: 769090543862336220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_10
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 128
+        width: 90
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fade4364fbe719fb0800000000000000
+      internalID: -4642790380860543569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_11
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 134
+        width: 90
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4080776b3395342b0800000000000000
+      internalID: -5601535432879306748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_12
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 0
+        width: 90
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c9d83e5f8c3e3910800000000000000
+      internalID: 1818957885963033028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_13
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 2
+        width: 90
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e39a9e2b32a45bc0800000000000000
+      internalID: -3795230210897832991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_14
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 0
+        width: 90
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c116030b57b477850800000000000000
+      internalID: 6374646766405443868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caminar_4_direcciones_4_frames_15
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 6
+        width: 90
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76205a2613544ca0800000000000000
+      internalID: -6033606246105340294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      caminar_4_direcciones_4_frames_0: 5267710554617052415
+      caminar_4_direcciones_4_frames_1: -8976922358868838645
+      caminar_4_direcciones_4_frames_10: -4642790380860543569
+      caminar_4_direcciones_4_frames_11: -5601535432879306748
+      caminar_4_direcciones_4_frames_12: 1818957885963033028
+      caminar_4_direcciones_4_frames_13: -3795230210897832991
+      caminar_4_direcciones_4_frames_14: 6374646766405443868
+      caminar_4_direcciones_4_frames_15: -6033606246105340294
+      caminar_4_direcciones_4_frames_2: -230993971140979564
+      caminar_4_direcciones_4_frames_3: 6146138984152022992
+      caminar_4_direcciones_4_frames_4: 6477351421246513353
+      caminar_4_direcciones_4_frames_5: -2196994274571606258
+      caminar_4_direcciones_4_frames_6: -1588767792017420153
+      caminar_4_direcciones_4_frames_7: -102975377959770841
+      caminar_4_direcciones_4_frames_8: -6807641502806008951
+      caminar_4_direcciones_4_frames_9: 769090543862336220
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

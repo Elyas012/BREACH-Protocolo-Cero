@@ -1,4 +1,4 @@
-﻿# Archivos generados por Unity
+# Archivos generados por Unity
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -17,6 +17,9 @@
 ExportedObj/
 .consulo/
 *.csproj
+!Tests/Reglas/Reglas.csproj
+**/bin/
+**/obj/
 *.unityproj
 *.sln
 *.slnx
